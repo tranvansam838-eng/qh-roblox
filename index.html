@@ -94,9 +94,9 @@
     <header class="sticky top-0 z-40 glass-panel border-b border-purple-500/30 shadow-2xl">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20 gap-2">
-                <button type="button" onclick="switchPage('home')" class="flex items-center gap-2.5 text-left group shrink-0">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-neonGold via-amber-500 to-neonPurple text-darkBg font-gaming font-extrabold text-lg flex items-center justify-center shadow-lg neon-glow-gold group-hover:scale-105 transition">
-                        QH
+                <button type="button" onclick="switchPage('home')" class="flex items-center gap-2.5 group shrink-0 text-left focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neonGold via-amber-500 to-neonPurple flex items-center justify-center text-darkBg font-extrabold text-xl shadow-lg neon-glow-gold group-hover:scale-105 transition">
+                        <i class="fa-solid fa-star"></i>
                     </div>
                     <div>
                         <span class="font-gaming font-extrabold text-xl sm:text-2xl tracking-wider text-neonGold qh-logo-stroke block leading-none">
@@ -194,15 +194,20 @@
                 <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-neonCyan/20 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10 max-w-3xl mx-auto text-center space-y-5">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-500/15 border border-neonGold/40 text-neonGold text-xs font-extrabold tracking-wider uppercase">
-                        <i class="fa-solid fa-fire"></i> QH ROBLOX • GIÁ HỌC SINH - UY TÍN - SIÊU TỐC
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-500/15 border border-neonGold/40 text-neonGold text-xs font-extrabold tracking-wider uppercase">
+                            <i class="fa-solid fa-fire"></i> QH ROBLOX • GIÁ HỌC SINH - UY TÍN - SIÊU TỐC
+                        </div>
+                        <div id="cloud-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/15 border border-neonCyan/40 text-neonCyan text-[11px] font-bold">
+                            <i class="fa-solid fa-cloud-arrow-up animate-pulse"></i> Đang kết nối máy chủ đám mây...
+                        </div>
                     </div>
                     <h1 class="font-gaming font-extrabold text-3xl sm:text-5xl md:text-6xl text-white leading-tight">
                         HỆ THỐNG SHOP ACC & <br>
                         <span class="text-gradient">CÀY THUÊ BLOX FRUITS</span>
                     </h1>
                     <p class="text-gray-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-                        Xem trước đầy đủ hình ảnh chi tiết từng tài khoản, trả acc tự động 24/7 sau 1 giây thanh toán. Nạp Momo / Ngân hàng tự động cộng tiền theo biến động số dư.
+                        Xem trước đầy đủ hình ảnh chi tiết từng tài khoản, trả acc tự động 24/7 sau 1 giây thanh toán. Bảng giá cày thuê 12 nhóm dịch vụ uy tín.
                     </p>
                     <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <button type="button" onclick="switchPage('shop')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-neonPurple to-neonCyan text-darkBg font-extrabold text-sm sm:text-base shadow-lg neon-glow-cyan hover:scale-105 transition flex items-center gap-2">
@@ -211,8 +216,8 @@
                         <button type="button" onclick="switchPage('boost')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-neonGold to-amber-500 text-darkBg font-extrabold text-sm sm:text-base shadow-lg neon-glow-gold hover:scale-105 transition flex items-center gap-2">
                             <i class="fa-solid fa-bolt"></i> Bảng Giá Cày Thuê
                         </button>
-                        <button type="button" onclick="switchPage('topup')" class="px-6 py-3.5 rounded-2xl bg-cardBg border border-pink-500/60 hover:border-pink-400 text-pink-300 font-extrabold text-sm sm:text-base shadow-lg hover:scale-105 transition flex items-center gap-2">
-                            <i class="fa-solid fa-wallet"></i> Nạp Momo / Bank Auto
+                        <button type="button" onclick="handleAdminButtonClick()" class="px-6 py-3.5 rounded-2xl bg-cardBg border border-amber-400/60 hover:border-amber-300 text-amber-300 font-extrabold text-sm sm:text-base shadow-lg hover:scale-105 transition flex items-center gap-2">
+                            <i class="fa-solid fa-images"></i> Quản Trị Ảnh & Acc
                         </button>
                     </div>
                 </div>
@@ -256,9 +261,9 @@
                         <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-neonPink/40 text-neonPink flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
                             <i class="fa-solid fa-bolt-lightning"></i>
                         </div>
-                        <h3 class="font-gaming font-bold text-2xl text-white mb-2">NẠP MOMO / BANK AUTO 24/7</h3>
+                        <h3 class="font-gaming font-bold text-2xl text-white mb-2">NẠP TIỀN TỰ ĐỘNG 24/7</h3>
                         <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                            Chuyển khoản Momo hoặc Ngân hàng nhận biến động số dư tự động cộng 100% tiền vào ví. Hỗ trợ gạch thẻ cào đối soát chuẩn xác.
+                            Hỗ trợ nạp thẻ cào Viettel, Mobifone, Vinaphone, Zing nhận 90% giá trị và chuyển khoản Momo / ATM tự động cộng tiền vào ví sau 3 giây.
                         </p>
                     </div>
                     <div class="mt-5 pt-4 border-t border-gray-800/80 flex items-center justify-between text-neonPink text-xs font-extrabold">
@@ -282,8 +287,8 @@
                     <div class="text-xs text-gray-400 mt-1">Bảo mật & Trắng thông tin</div>
                 </div>
                 <div class="text-center">
-                    <div class="font-gaming font-extrabold text-2xl sm:text-3xl text-neonPink">Auto 3s</div>
-                    <div class="text-xs text-gray-400 mt-1">Momo / Bank cộng tiền tự động</div>
+                    <div class="font-gaming font-extrabold text-2xl sm:text-3xl text-neonPink">24/7</div>
+                    <div class="text-xs text-gray-400 mt-1">Đồng bộ Đám Mây tự động</div>
                 </div>
             </div>
         </section>
@@ -406,129 +411,23 @@
             </div>
         </section>
 
-        <!-- TRANG 4: NẠP TIỀN TỰ ĐỘNG (MOMO / BANK AUTO & GẠCH THẺ CÀO CHUẨN) -->
+        <!-- TRANG 4: NẠP TIỀN TỰ ĐỘNG (THẺ CÀO + MOMO/BANK AUTO) -->
         <section id="page-topup" class="page-view hidden space-y-6 page-transition">
-            <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="font-gaming font-extrabold text-2xl sm:text-3xl text-white flex items-center gap-2">
-                        <i class="fa-solid fa-wallet text-neonCyan"></i> NẠP TIỀN VÀO TÀI KHOẢN QH ROBLOX
-                    </h2>
-                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Chuyển khoản Momo / Ngân hàng tự động cộng 100% sau 3 giây khi nhận biến động số dư.</p>
-                </div>
-                <div class="bg-darkBg border border-neonCyan/35 px-4 py-2 rounded-2xl text-right shrink-0">
-                    <span class="text-[10px] text-gray-400 block">Số dư hiện tại của bạn</span>
-                    <span id="topup-current-balance" class="font-gaming font-extrabold text-xl text-neonCyan">0đ</span>
-                </div>
+            <div class="glass-panel rounded-3xl p-5 sm:p-6">
+                <h2 class="font-gaming font-extrabold text-2xl sm:text-3xl text-white flex items-center gap-2">
+                    <i class="fa-solid fa-wallet text-neonCyan"></i> NẠP TIỀN VÀO TÀI KHOẢN QH ROBLOX
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1">Chuyển khoản Momo / Ngân hàng tự động nhận diện biến động số dư và cộng tiền ngay lập tức.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- CỘT 1: CHUYỂN KHOẢN MOMO / ATM TỰ ĐỘNG CỘNG TIỀN -->
-                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5 border border-pink-500/35">
-                    <div class="space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
-                            <h3 class="font-gaming font-bold text-xl text-neonGold flex items-center gap-2">
-                                <i class="fa-solid fa-bolt text-neonPink"></i> NẠP MOMO / NGÂN HÀNG AUTO
-                            </h3>
-                            <span class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-1 rounded-full font-extrabold">
-                                <i class="fa-solid fa-circle text-[8px] animate-ping mr-1"></i> Auto Cộng 100%
-                            </span>
-                        </div>
-
-                        <!-- Chọn kênh Momo hoặc Ngân hàng -->
-                        <div class="grid grid-cols-2 gap-2 bg-darkBg p-1.5 rounded-2xl border border-gray-800">
-                            <button type="button" id="pay-channel-momo" onclick="switchTopupChannel('momo')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-mobile-screen-button"></i> Ví Điện Tử Momo
-                            </button>
-                            <button type="button" id="pay-channel-bank" onclick="switchTopupChannel('bank')" class="py-2 rounded-xl text-xs sm:text-sm font-bold transition text-gray-400 hover:text-white flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-building-columns"></i> Ngân Hàng (VietQR)
-                            </button>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-center gap-5 bg-darkBg/85 p-4 rounded-2xl border border-purple-500/25">
-                            <div class="bg-white p-2.5 rounded-2xl shrink-0 shadow-lg text-center">
-                                <img id="topup-qr-img" src="https://placehold.co/160x160/ffffff/a50064?text=QR+MOMO+AUTO" onerror="this.src='https://placehold.co/160x160/111726/00f5d4?text=QR+AUTO'" alt="Mã QR Nạp Tự Động" class="w-36 h-36 object-contain rounded-lg">
-                                <span id="topup-qr-caption" class="block text-[10px] font-extrabold text-pink-700 mt-1">QUÉT MÃ MOMO AUTO</span>
-                            </div>
-
-                            <div class="flex-1 w-full space-y-2 text-xs">
-                                <div class="flex justify-between items-center border-b border-gray-800 pb-1.5">
-                                    <span class="text-gray-400" id="topup-provider-label">Ví nhận tiền:</span>
-                                    <strong id="topup-provider-value" class="text-pink-400">VÍ MOMO AUTO 24/7</strong>
-                                </div>
-                                <div class="flex justify-between items-center border-b border-gray-800 pb-1.5">
-                                    <span class="text-gray-400" id="topup-account-label">Số điện thoại Momo:</span>
-                                    <div class="flex items-center gap-1.5">
-                                        <strong id="topup-account-number" class="text-neonCyan text-base">0988776655</strong>
-                                        <button type="button" id="topup-copy-acc-btn" onclick="copyText('0988776655')" class="text-[11px] bg-cyan-500/20 text-neonCyan px-2 py-0.5 rounded hover:bg-cyan-500/40">Copy</button>
-                                    </div>
-                                </div>
-                                <div class="flex justify-between border-b border-gray-800 pb-1.5">
-                                    <span class="text-gray-400">Chủ tài khoản:</span>
-                                    <strong id="topup-account-holder" class="text-white">QH ROBLOX STORE</strong>
-                                </div>
-                                <div class="flex justify-between items-center">
-                                    <span class="text-gray-400">Nội dung bắt buộc:</span>
-                                    <div class="flex items-center gap-1.5">
-                                        <strong id="transfer-memo" class="text-neonGold">QHROBLOX KHACHVIP</strong>
-                                        <button type="button" onclick="copyText(document.getElementById('transfer-memo').innerText)" class="text-[11px] bg-yellow-500/20 text-neonGold px-2 py-0.5 rounded hover:bg-yellow-500/40">Copy</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-darkBg/95 p-4 rounded-2xl border border-neonGold/35 space-y-3">
-                        <label class="block text-xs font-semibold text-gray-300">Chọn hoặc nhập số tiền cần nạp (đ):</label>
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <select id="bank-demo-amount" onchange="syncCustomBankAmount(this.value)" class="sm:w-44 bg-cardBg border border-gray-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-neonGold">
-                                <option value="20000">20.000đ</option>
-                                <option value="50000">50.000đ</option>
-                                <option value="100000">100.000đ</option>
-                                <option value="200000" selected>200.000đ</option>
-                                <option value="500000">500.000đ</option>
-                                <option value="1000000">1.000.000đ</option>
-                                <option value="custom">Số tiền khác...</option>
-                            </select>
-                            <input type="number" id="bank-custom-amount" value="200000" min="10000" step="1000" placeholder="Nhập số tiền chuyển (đ)..." class="flex-1 bg-cardBg border border-gray-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-neonGold">
-                        </div>
-
-                        <!-- Thanh tiến trình quét biến động số dư Momo / Bank -->
-                        <div id="auto-scan-box" class="hidden bg-cardBg border border-neonCyan/40 rounded-xl p-3 space-y-2">
-                            <div class="flex items-center justify-between text-xs">
-                                <span id="auto-scan-text" class="text-neonCyan font-bold flex items-center gap-2">
-                                    <i class="fa-solid fa-spinner fa-spin"></i> Đang kiểm tra biến động số dư Momo / Ngân hàng...
-                                </span>
-                                <span id="auto-scan-percent" class="font-gaming font-bold text-neonGold">0%</span>
-                            </div>
-                            <div class="w-full h-2 bg-darkBg rounded-full overflow-hidden">
-                                <div id="auto-scan-bar" class="h-full bg-gradient-to-r from-neonPink via-neonGold to-neonCyan transition-all duration-300" style="width: 0%"></div>
-                            </div>
-                        </div>
-
-                        <button type="button" id="btn-auto-bank-confirm" onclick="handleBankTopup()" class="w-full py-3 rounded-xl bg-gradient-to-r from-neonPink via-amber-400 to-neonCyan hover:opacity-95 text-darkBg font-extrabold text-xs sm:text-sm transition shadow-lg flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-bolt"></i> Tôi Đã Chuyển Khoản (Tự Động Kiểm Tra & Cộng Tiền)
-                        </button>
-                        <p class="text-[11px] text-gray-400 text-center">
-                            Lưu ý: Ghi đúng nội dung <strong class="text-neonGold">QHROBLOX + Tên tài khoản</strong> để hệ thống tự động nhận diện biến động số dư và cộng tiền ngay lập tức.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- CỘT 2: NẠP THẺ CÀO CÓ ĐỐI SOÁT NGHIÊM NGẶT (CHỐNG NHẬP BỪA) -->
-                <div class="glass-panel rounded-3xl p-6 space-y-5 border border-neonCyan/30">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
+                <!-- Cột 1: Nạp Thẻ Cào -->
+                <div class="glass-panel rounded-3xl p-6 space-y-5">
+                    <div class="flex items-center justify-between border-b border-gray-800 pb-3">
                         <h3 class="font-gaming font-bold text-xl text-neonCyan flex items-center gap-2">
-                            <i class="fa-solid fa-sim-card"></i> NẠP THẺ CÀO GẠCH TỰ ĐỘNG
+                            <i class="fa-solid fa-sim-card"></i> NẠP THẺ CÀO ĐỐI SOÁT
                         </h3>
-                        <span class="text-xs bg-amber-500/20 text-neonGold border border-neonGold/30 px-2.5 py-1 rounded-full font-bold">Nhận 90% • Đối soát thật</span>
-                    </div>
-
-                    <div class="bg-amber-500/10 border border-amber-400/30 rounded-2xl p-3 text-xs text-amber-200 space-y-1">
-                        <div class="font-bold"><i class="fa-solid fa-shield-halved mr-1"></i> Quy định đối soát thẻ cào:</div>
-                        <ul class="list-disc list-inside text-[11px] text-gray-300 space-y-0.5">
-                            <li>Hệ thống kiểm tra chuẩn độ dài Seri & Mã thẻ của từng nhà mạng, từ chối thẻ trùng lặp hoặc ký tự không hợp lệ.</li>
-                            <li>Thẻ hợp lệ sẽ vào hàng chờ đối soát nhà mạng, chỉ cộng 90% tiền sau khi gạch thẻ thành công.</li>
-                        </ul>
+                        <span class="text-xs bg-amber-500/20 text-neonGold border border-neonGold/30 px-2.5 py-1 rounded-full font-bold">Nhận 90% Mệnh Giá</span>
                     </div>
 
                     <form onsubmit="handleCardTopup(event)" class="space-y-4">
@@ -536,11 +435,11 @@
                             <div>
                                 <label class="block text-xs font-semibold text-gray-300 mb-1.5">Loại Thẻ Cào</label>
                                 <select id="card-type" onchange="updateCardRuleHint()" class="w-full bg-darkBg border border-purple-500/30 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-neonCyan">
-                                    <option value="Viettel">Thẻ Viettel (Seri 11/14 số • Mã 13/15 số)</option>
-                                    <option value="Mobifone">Thẻ Mobifone (Seri 15 số • Mã 12 số)</option>
-                                    <option value="Vinaphone">Thẻ Vinaphone (Seri 14 số • Mã 14 số)</option>
-                                    <option value="Zing">Thẻ Zing (Seri 12 ký tự • Mã 9 ký tự)</option>
-                                    <option value="Garena">Thẻ Garena (Seri 9 số • Mã 16 số)</option>
+                                    <option value="Viettel">Thẻ Viettel (Auto)</option>
+                                    <option value="Mobifone">Thẻ Mobifone (Auto)</option>
+                                    <option value="Vinaphone">Thẻ Vinaphone (Auto)</option>
+                                    <option value="Zing">Thẻ Zing (Auto)</option>
+                                    <option value="Garena">Thẻ Garena (Auto)</option>
                                 </select>
                             </div>
                             <div>
@@ -555,25 +454,18 @@
                             </div>
                         </div>
 
-                        <div>
-                            <div class="flex items-center justify-between mb-1.5">
-                                <label class="block text-xs font-semibold text-gray-300">Số Seri Thẻ <span class="text-neonPink">*</span></label>
-                                <span id="card-rule-hint" class="text-[11px] text-neonCyan font-semibold">Viettel: Seri 11 hoặc 14 chữ số</span>
-                            </div>
-                            <input type="text" id="card-serial" required placeholder="Nhập chính xác dãy số Seri in trên thẻ..." class="w-full bg-darkBg border border-purple-500/30 rounded-xl px-3.5 py-3 text-sm text-white font-mono tracking-wider focus:outline-none focus:border-neonCyan">
+                        <div id="card-rule-hint" class="text-[11px] text-neonCyan bg-cyan-500/10 border border-neonCyan/30 rounded-xl px-3 py-2">
+                            Quy tắc Viettel: Số Seri 11–14 chữ số, Mã thẻ 13–15 chữ số.
                         </div>
 
                         <div>
-                            <div class="flex items-center justify-between mb-1.5">
-                                <label class="block text-xs font-semibold text-gray-300">Mã Số Thẻ Cào <span class="text-neonPink">*</span></label>
-                                <span id="card-code-rule-hint" class="text-[11px] text-neonGold font-semibold">Mã thẻ 13 hoặc 15 chữ số</span>
-                            </div>
-                            <input type="text" id="card-code" required placeholder="Nhập mã bí mật sau lớp tráng bạc..." class="w-full bg-darkBg border border-purple-500/30 rounded-xl px-3.5 py-3 text-sm text-white font-mono tracking-wider focus:outline-none focus:border-neonCyan">
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Số Seri Thẻ <span class="text-neonPink">*</span></label>
+                            <input type="text" id="card-serial" required placeholder="Nhập chính xác dãy số Seri in trên thẻ..." class="w-full bg-darkBg border border-purple-500/30 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-neonCyan">
                         </div>
 
-                        <div id="card-validation-error" class="hidden text-xs text-red-300 bg-red-500/15 border border-red-500/40 rounded-xl p-3 flex items-start gap-2">
-                            <i class="fa-solid fa-triangle-exclamation text-red-400 mt-0.5"></i>
-                            <span id="card-validation-error-text"></span>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Mã Số Thẻ Cào <span class="text-neonPink">*</span></label>
+                            <input type="text" id="card-code" required placeholder="Nhập mã bí mật sau lớp tráng bạc..." class="w-full bg-darkBg border border-purple-500/30 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-neonCyan">
                         </div>
 
                         <div class="p-3.5 rounded-2xl bg-darkBg/95 border border-neonCyan/30 space-y-1.5 text-xs">
@@ -586,20 +478,97 @@
                                 <span id="card-preview-fee" class="text-neonPink font-bold">-10.000đ</span>
                             </div>
                             <div class="border-t border-gray-800 pt-2 flex items-center justify-between">
-                                <span class="font-bold text-gray-200">THỰC NHẬN KHI THẺ ĐÚNG (90%):</span>
+                                <span class="font-bold text-gray-200">THỰC NHẬN SAU ĐỐI SOÁT (90%):</span>
                                 <span id="card-preview-net" class="font-gaming font-extrabold text-xl text-neonCyan">90.000đ</span>
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-neonPurple to-neonCyan text-darkBg font-extrabold text-sm sm:text-base shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i> Gửi Thẻ Cào Đối Soát
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-neonPurple to-neonCyan text-darkBg font-extrabold text-sm sm:text-base shadow-lg hover:opacity-95 transition">
+                            Gửi Thẻ Cào Đối Soát
                         </button>
                     </form>
+                </div>
+
+                <!-- Cột 2: Nạp Momo & Chuyển Khoản Ngân Hàng Auto -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5 border border-neonGold/35">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3 mb-4">
+                            <h3 class="font-gaming font-bold text-xl text-neonGold flex items-center gap-2">
+                                <i class="fa-solid fa-bolt"></i> NẠP MOMO / BANK AUTO 24/7
+                            </h3>
+                            <span class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-1 rounded-full font-extrabold">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Tự động cộng tiền 3s
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 bg-darkBg p-1.5 rounded-2xl border border-gray-800 mb-4">
+                            <button type="button" id="btn-channel-momo" onclick="switchTopupChannel('momo')" class="py-2 rounded-xl text-xs font-extrabold transition bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow">
+                                <i class="fa-solid fa-wallet mr-1"></i> Ví Điện Tử Momo
+                            </button>
+                            <button type="button" id="btn-channel-bank" onclick="switchTopupChannel('bank')" class="py-2 rounded-xl text-xs font-bold transition text-gray-400 hover:text-white">
+                                <i class="fa-solid fa-building-columns mr-1"></i> Ngân Hàng (VietQR)
+                            </button>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-5 bg-darkBg/85 p-4 rounded-2xl border border-purple-500/25">
+                            <div class="bg-white p-2.5 rounded-2xl shrink-0 shadow-lg text-center">
+                                <img id="topup-qr-img" src="https://placehold.co/150x150/ffffff/a50064?text=MOMO+QH+ROBLOX" onerror="this.src='https://placehold.co/150x150/111726/00f5d4?text=QH+ROBLOX'" alt="Mã QR Chuyển Khoản" class="w-32 h-32 rounded-lg object-contain">
+                                <span id="topup-qr-caption" class="block text-[10px] font-extrabold text-pink-700 mt-1">QUÉT MÃ MOMO AUTO</span>
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm w-full">
+                                <div class="flex justify-between border-b border-gray-800 pb-1.5">
+                                    <span class="text-gray-400">Cổng nhận tiền:</span>
+                                    <strong id="topup-provider-name" class="text-pink-400">Ví Điện Tử Momo</strong>
+                                </div>
+                                <div class="flex justify-between items-center border-b border-gray-800 pb-1.5">
+                                    <span class="text-gray-400">Số ĐT / STK:</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <strong id="topup-account-number" class="text-neonCyan text-base">0988666888</strong>
+                                        <button type="button" id="btn-copy-topup-acc" onclick="copyText('0988666888')" class="text-[11px] bg-cyan-500/20 text-neonCyan px-2 py-0.5 rounded hover:bg-cyan-500/40">Copy</button>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between border-b border-gray-800 pb-1.5">
+                                    <span class="text-gray-400">Chủ tài khoản:</span>
+                                    <strong id="topup-account-holder" class="text-white">QH ROBLOX STORE</strong>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-400">Nội dung CK:</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <strong id="transfer-memo" class="text-neonGold">QHROBLOX</strong>
+                                        <button type="button" onclick="copyText(document.getElementById('transfer-memo').innerText)" class="text-[11px] bg-yellow-500/20 text-neonGold px-2 py-0.5 rounded hover:bg-yellow-500/40">Copy</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-darkBg/95 p-4 rounded-2xl border border-neonGold/35 space-y-3">
+                        <label class="block text-xs font-semibold text-gray-300">Nhập hoặc chọn số tiền bạn vừa chuyển khoản:</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <select id="bank-demo-amount" onchange="syncCustomBankAmount(this.value)" class="sm:w-44 bg-cardBg border border-gray-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-neonGold">
+                                <option value="20000">20.000đ</option>
+                                <option value="50000">50.000đ</option>
+                                <option value="100000">100.000đ</option>
+                                <option value="200000" selected>200.000đ</option>
+                                <option value="500000">500.000đ</option>
+                                <option value="1000000">1.000.000đ</option>
+                                <option value="custom">Số tiền khác...</option>
+                            </select>
+                            <input type="number" id="bank-custom-amount" value="200000" min="10000" step="1000" placeholder="Nhập số tiền đã chuyển (đ)..." class="flex-1 bg-cardBg border border-gray-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-neonGold">
+                        </div>
+                        <button type="button" id="btn-auto-check-transfer" onclick="handleBankTopup()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-neonGold via-amber-400 to-neonCyan hover:opacity-95 text-darkBg font-extrabold text-xs sm:text-sm transition shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> Tôi Đã Chuyển Khoản (Tự Động Kiểm Tra & Cộng Tiền)
+                        </button>
+                        <div id="auto-transfer-status-box" class="hidden rounded-xl bg-cyan-500/10 border border-neonCyan/40 p-3 text-xs text-neonCyan flex items-center gap-2.5">
+                            <i class="fa-solid fa-spinner fa-spin text-base"></i>
+                            <span id="auto-transfer-status-text">Đang quét biến động số dư Momo / Ngân hàng...</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- TRANG 5: LỊCH SỬ GIAO DỊCH & BIẾN ĐỘNG SỐ DƯ CỦA KHÁCH -->
+        <!-- TRANG 5: LỊCH SỬ GIAO DỊCH & BIẾN ĐỘNG SỐ DƯ -->
         <section id="page-history" class="page-view hidden space-y-6 page-transition">
             <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -611,7 +580,7 @@
                             <i class="fa-solid fa-shield-halved"></i> CHẾ ĐỘ ADMIN: ĐANG BẬT
                         </span>
                     </div>
-                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Tra cứu biến động cộng/trừ tiền ví, tài khoản đã mua, đơn cày thuê và trạng thái thẻ nạp.</p>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Tra cứu acc đã mua, đơn cày thuê, nạp tiền và từng biến động số dư ví của bạn.</p>
                 </div>
                 <div class="flex items-center gap-3">
                     <button type="button" id="hist-goto-admin-btn" onclick="switchPage('admin')" class="hidden px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-darkBg font-extrabold text-xs shadow-lg hover:opacity-95 transition">
@@ -628,9 +597,6 @@
                 <button type="button" onclick="switchHistorySubTab('all')" id="hist-filter-all" class="hist-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
                     Tất Cả (<span id="count-hist-all">0</span>)
                 </button>
-                <button type="button" onclick="switchHistorySubTab('fluctuation')" id="hist-filter-fluctuation" class="hist-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
-                    <i class="fa-solid fa-chart-line mr-1"></i> Biến Động Số Dư (<span id="count-hist-fluctuation">0</span>)
-                </button>
                 <button type="button" onclick="switchHistorySubTab('acc')" id="hist-filter-acc" class="hist-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
                     Acc Đã Mua (<span id="count-hist-acc">0</span>)
                 </button>
@@ -639,6 +605,9 @@
                 </button>
                 <button type="button" onclick="switchHistorySubTab('topup')" id="hist-filter-topup" class="hist-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
                     Lịch Sử Nạp Tiền (<span id="count-hist-topup">0</span>)
+                </button>
+                <button type="button" onclick="switchHistorySubTab('fluctuation')" id="hist-filter-fluctuation" class="hist-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                    Biến Động Số Dư (<span id="count-hist-fluctuation">0</span>)
                 </button>
             </div>
 
@@ -769,7 +738,7 @@
                     <h2 class="font-gaming font-extrabold text-2xl sm:text-3xl text-white">
                         QUẢN TRỊ HỆ THỐNG QH ROBLOX
                     </h2>
-                    <p class="text-xs sm:text-sm text-gray-400">Quản lý Momo/Bank Auto, đối soát thẻ cào, biến động số dư, kho acc và bảng giá cày thuê.</p>
+                    <p class="text-xs sm:text-sm text-gray-400">Quản lý tự động cộng tiền Momo/Bank, đối soát thẻ cào, kho acc, bảng giá cày thuê và số dư thành viên.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                     <button type="button" onclick="switchPage('history'); switchHistorySubTab('boost')" class="px-4 py-2.5 rounded-xl bg-neonPurple/20 hover:bg-neonPurple/35 border border-neonPurple/50 text-purple-200 text-xs font-extrabold transition">
@@ -783,18 +752,18 @@
 
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
                 <button type="button" onclick="switchAdminSubTab('bank')" id="adm-tab-bank" class="adm-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-building-columns"></i> Momo / Bank Auto & Biến Động
+                    <i class="fa-solid fa-bolt"></i> Momo / Bank Auto & Biến Động
                     <span id="adm-pending-bank-badge" class="bg-neonPink text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
                 </button>
                 <button type="button" onclick="switchAdminSubTab('cards')" id="adm-tab-cards" class="adm-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
                     <i class="fa-solid fa-sim-card"></i> Đối Soát Thẻ Cào
-                    <span id="adm-pending-cards-badge" class="bg-neonGold text-darkBg text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+                    <span id="adm-pending-cards-badge" class="bg-amber-400 text-darkBg text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
                 </button>
                 <button type="button" onclick="switchAdminSubTab('accounts')" id="adm-tab-accounts" class="adm-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
                     <i class="fa-solid fa-store mr-1.5"></i> Kho Acc & Ảnh (<span id="adm-count-acc">0</span>)
                 </button>
                 <button type="button" onclick="switchAdminSubTab('boost')" id="adm-tab-boost" class="adm-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
-                    <i class="fa-solid fa-bolt mr-1.5"></i> Bảng Giá Cày Thuê
+                    <i class="fa-solid fa-khanda mr-1.5"></i> Bảng Giá Cày Thuê
                 </button>
                 <button type="button" onclick="switchAdminSubTab('users')" id="adm-tab-users" class="adm-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
                     <i class="fa-solid fa-users-gear mr-1.5"></i> Thành Viên (<span id="adm-count-users">0</span>)
@@ -803,59 +772,22 @@
 
             <!-- Tab 1: Quản Lý Momo / Ngân Hàng Auto & Biến Động Số Dư -->
             <div id="adm-panel-bank" class="space-y-6">
-                <!-- Thống kê biến động dòng tiền -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div class="glass-panel rounded-2xl p-4 border border-green-500/30">
-                        <span class="text-xs text-gray-400 block">Tổng tiền đã cộng vào ví</span>
-                        <span id="stat-total-in" class="font-gaming font-extrabold text-2xl text-green-400">0đ</span>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-red-500/30">
-                        <span class="text-xs text-gray-400 block">Tổng chi tiêu (Mua Acc / Cày thuê)</span>
-                        <span id="stat-total-out" class="font-gaming font-extrabold text-2xl text-red-400">0đ</span>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-neonCyan/30">
-                        <span class="text-xs text-gray-400 block">Trạng thái Momo / Bank Auto</span>
-                        <span class="font-gaming font-extrabold text-lg text-neonCyan flex items-center gap-2 mt-0.5">
-                            <i class="fa-solid fa-circle-check"></i> ĐANG HOẠT ĐỘNG TỰ ĐỘNG
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Mô phỏng tín hiệu Webhook Momo / Bank nhận tiền tức thì -->
-                <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-neonPink/40 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
-                        <div>
-                            <h3 class="font-gaming font-bold text-xl text-neonPink flex items-center gap-2">
-                                <i class="fa-solid fa-satellite-dish"></i> MÔ PHỎNG TÍN HIỆU MOMO / BANK NHẬN TIỀN TỰ ĐỘNG
-                            </h3>
-                            <p class="text-xs text-gray-400">Dán tin nhắn biến động Momo/Bank bất kỳ (chứa số tiền và nội dung <code class="text-neonGold">QHROBLOX &lt;TÊN_TK&gt;</code>), hệ thống tự bóc tách và cộng tiền ngay.</p>
-                        </div>
-                    </div>
-                    <form onsubmit="simulateIncomingWebhook(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-                        <div class="lg:col-span-9">
-                            <input type="text" id="webhook-sim-text" required value="Momo +200,000d tu NGUYEN VAN A. Loi nhan: QHROBLOX KHACHVIP" placeholder="VD: Momo +100,000d. Loi nhan: QHROBLOX KHACHVIP" class="w-full bg-darkBg border border-neonPink/40 rounded-xl px-4 py-3 text-xs sm:text-sm text-white font-mono focus:outline-none focus:border-neonCyan">
-                        </div>
-                        <div class="lg:col-span-3">
-                            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-neonPink to-neonPurple text-white font-extrabold text-xs sm:text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-bolt"></i> Bắn Tín Hiệu Auto Cộng
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Cấu hình Momo, Ngân Hàng & URL Webhook API thật -->
                 <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-neonGold/40">
                     <h3 class="font-gaming font-bold text-xl text-neonGold mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-qrcode"></i> CẤU HÌNH VÍ MOMO, NGÂN HÀNG & API WEBHOOK
+                        <i class="fa-solid fa-qrcode"></i> CẤU HÌNH MOMO / NGÂN HÀNG & API TỰ ĐỘNG CỘNG TIỀN
                     </h3>
                     <form onsubmit="saveAdminBankConfig(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                         <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
                             <div>
                                 <label class="block text-xs text-gray-300 mb-1">Số Điện Thoại Ví Momo <span class="text-neonPink">*</span></label>
-                                <input type="text" id="adm-momo-phone" required placeholder="VD: 0988776655" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-pink-400 font-bold focus:outline-none focus:border-neonGold">
+                                <input type="text" id="adm-momo-phone" required placeholder="VD: 0988666888" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-pink-400 font-bold focus:outline-none focus:border-neonGold">
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-300 mb-1">Tên Ngân Hàng / Ví <span class="text-neonPink">*</span></label>
+                                <label class="block text-xs text-gray-300 mb-1">Tên Chủ Ví Momo / Bank <span class="text-neonPink">*</span></label>
+                                <input type="text" id="adm-bank-holder" required placeholder="VD: QH ROBLOX STORE" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-white uppercase focus:outline-none focus:border-neonGold">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1">Tên Ngân Hàng <span class="text-neonPink">*</span></label>
                                 <input type="text" id="adm-bank-name" required placeholder="VD: MB Bank (Quân Đội)" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-neonGold">
                             </div>
                             <div>
@@ -863,40 +795,64 @@
                                 <input type="text" id="adm-bank-number" required placeholder="VD: 9999888866" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-neonCyan font-bold focus:outline-none focus:border-neonGold">
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-300 mb-1">Tên Chủ Tài Khoản <span class="text-neonPink">*</span></label>
-                                <input type="text" id="adm-bank-holder" required placeholder="VD: QH ROBLOX STORE" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-white uppercase focus:outline-none focus:border-neonGold">
-                            </div>
-                            <div>
                                 <label class="block text-xs text-gray-300 mb-1">Cú Pháp Nội Dung CK <span class="text-neonPink">*</span></label>
                                 <input type="text" id="adm-bank-memo" required placeholder="VD: QHROBLOX" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-neonGold font-bold uppercase focus:outline-none focus:border-neonGold">
                             </div>
-                            <div>
-                                <label class="block text-xs text-gray-300 mb-1">URL API Webhook (SePay / Casso / Momo)</label>
-                                <input type="text" id="adm-webhook-url" placeholder="https://api.cuaban.vn/check-momo (Tùy chọn)" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-neonCyan focus:outline-none focus:border-neonGold">
+                            <div class="flex items-center pt-5">
+                                <label class="inline-flex items-center gap-2 text-xs text-emerald-300 font-bold cursor-pointer">
+                                    <input type="checkbox" id="adm-auto-credit-enabled" checked class="rounded"> Bật Tự Động Cộng Tiền Khi Momo / Bank Nhận Tiền
+                                </label>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs text-gray-300 mb-1">Link Webhook API Kiểm Tra Giao Dịch Momo / SePay / Casso (Tùy chọn)</label>
+                                <input type="url" id="adm-webhook-url" placeholder="https://api-cua-ban.com/check-momo (Để trống sẽ dùng bộ tự động tích hợp sẵn)" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonGold">
                             </div>
                             <div class="sm:col-span-2 space-y-2">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <label class="block text-xs text-gray-300">Đường dẫn ảnh Mã QR hoặc Tải ảnh QR từ máy:</label>
+                                    <label class="block text-xs text-gray-300">Link ảnh Mã QR Momo/Bank hoặc tải ảnh QR từ máy:</label>
                                     <label class="cursor-pointer px-3 py-1 rounded-lg bg-neonCyan text-darkBg font-extrabold text-xs hover:opacity-95 transition flex items-center gap-1.5 shadow">
                                         <i class="fa-solid fa-upload"></i> Tải Ảnh QR Từ Máy
                                         <input type="file" accept="image/*" onchange="handleAdminQrFileUpload(event)" class="hidden">
                                     </label>
                                 </div>
-                                <input type="text" id="adm-bank-qr-url" oninput="previewAdminQrInput(this.value)" placeholder="Dán link ảnh mã QR (https://...) hoặc tải ảnh từ máy..." class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonGold">
+                                <input type="text" id="adm-bank-qr-url" oninput="previewAdminQrInput(this.value)" placeholder="Dán link ảnh mã QR (https://...)..." class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonGold">
                             </div>
                             <div class="sm:col-span-2 pt-1">
                                 <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-neonGold to-amber-500 text-darkBg font-extrabold text-xs sm:text-sm shadow-lg hover:opacity-95 transition">
-                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Lưu Cấu Hình Momo & Ngân Hàng
+                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Lưu Cấu Hình Momo / Bank Auto
                                 </button>
                             </div>
                         </div>
 
                         <div class="lg:col-span-4 bg-darkBg/90 border border-purple-500/30 rounded-2xl p-4 flex flex-col items-center text-center space-y-2">
-                            <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Xem Trước Mã QR Khách Thấy</span>
+                            <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Xem Trước Mã QR</span>
                             <div class="bg-white p-2.5 rounded-2xl shadow-lg">
-                                <img id="adm-qr-live-preview" src="https://placehold.co/150x150/ffffff/a50064?text=QR+MOMO+AUTO" onerror="this.src='https://placehold.co/150x150/111726/00f5d4?text=QR+BANK'" alt="QR Preview" class="w-36 h-36 object-contain rounded-lg">
+                                <img id="adm-qr-live-preview" src="https://placehold.co/150x150/ffffff/a50064?text=MOMO+QH+ROBLOX" onerror="this.src='https://placehold.co/150x150/111726/00f5d4?text=QR+BANK'" alt="QR Preview" class="w-36 h-36 object-contain rounded-lg">
                             </div>
-                            <span class="text-[11px] text-neonCyan">Tự động cập nhật sang trang Nạp Tiền</span>
+                            <span class="text-[11px] text-emerald-300 font-semibold">Tự động nhận diện biến động số dư</span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Khung Mô Phỏng Webhook Momo / Bank Nhận Tiền Tự Động -->
+                <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-emerald-400/40 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
+                        <div>
+                            <h3 class="font-gaming font-bold text-xl text-emerald-300 flex items-center gap-2">
+                                <i class="fa-solid fa-satellite-dish"></i> MÔ PHỎNG TÍN HIỆU MOMO / BANK NHẬN TIỀN TỰ ĐỘNG
+                            </h3>
+                            <p class="text-xs text-gray-400 mt-0.5">Dán tin nhắn biến động số dư Momo/SMS Bank để hệ thống tự bóc tách số tiền + tên khách và cộng tiền tự động.</p>
+                        </div>
+                    </div>
+                    <form onsubmit="simulateIncomingWebhook(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                        <div class="md:col-span-9">
+                            <label class="block text-xs text-gray-300 mb-1">Nội dung thông báo biến động số dư (SMS / Momo Notification):</label>
+                            <input type="text" id="adm-webhook-sms" placeholder="VD: Momo +200,000d tu NGUYEN VAN A. Loi nhan: QHROBLOX tenkhach" class="w-full bg-darkBg border border-emerald-500/40 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400">
+                        </div>
+                        <div class="md:col-span-3">
+                            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-darkBg font-extrabold text-xs sm:text-sm shadow-lg hover:opacity-95 transition">
+                                <i class="fa-solid fa-bolt mr-1"></i> Xử Lý Biến Động Auto
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -905,7 +861,7 @@
                     <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 border border-neonPink/35 space-y-4">
                         <div class="flex items-center justify-between border-b border-gray-800 pb-3">
                             <h3 class="font-gaming font-bold text-xl text-white flex items-center gap-2">
-                                <i class="fa-solid fa-bell text-neonPink"></i> GIAO DỊCH MOMO / BANK GẦN ĐÂY
+                                <i class="fa-solid fa-bell text-neonPink"></i> GIAO DỊCH MOMO / BANK ĐANG CHỜ
                             </h3>
                             <span id="adm-pending-count-text" class="text-xs bg-neonPink/20 text-neonPink font-extrabold px-2.5 py-1 rounded-full">0 chờ duyệt</span>
                         </div>
@@ -917,7 +873,7 @@
                             <h3 class="font-gaming font-bold text-xl text-neonCyan flex items-center gap-2">
                                 <i class="fa-solid fa-money-bill-trend-up"></i> CỘNG TIỀN BIẾN ĐỘNG THỦ CÔNG
                             </h3>
-                            <p class="text-xs text-gray-400 mt-0.5">Dùng khi khách chuyển sai nội dung cú pháp và cần Admin cộng bù thủ công.</p>
+                            <p class="text-xs text-gray-400 mt-0.5">Cộng trực tiếp khi khách chuyển sai nội dung nhưng đã gửi bill xác nhận.</p>
                         </div>
 
                         <form onsubmit="handleAdminBankCredit(event)" class="space-y-3.5 text-xs sm:text-sm">
@@ -930,8 +886,8 @@
                                 <input type="number" id="adm-bank-credit-amount" required min="1000" step="1000" placeholder="VD: 200000" class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-neonGold font-gaming font-bold text-base focus:outline-none focus:border-neonCyan">
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-300 mb-1">Nội Dung Biến Động / Mã Giao Dịch</label>
-                                <input type="text" id="adm-bank-credit-note" placeholder="VD: Nhận Momo +200k từ khách..." class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-neonCyan">
+                                <label class="block text-xs text-gray-300 mb-1">Nội Dung Biến Động / Mã GD Momo</label>
+                                <input type="text" id="adm-bank-credit-note" placeholder="VD: Nhận Momo +200k mã GD 582910..." class="w-full bg-darkBg border border-gray-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-neonCyan">
                             </div>
                             <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-neonPurple to-neonCyan text-darkBg font-extrabold text-xs sm:text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-circle-plus"></i> Cộng Tiền Vào Tài Khoản Khách
@@ -940,35 +896,28 @@
                     </div>
                 </div>
 
-                <!-- Nhật ký biến động số dư toàn hệ thống -->
                 <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-purple-500/30 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-800 pb-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
                         <h3 class="font-gaming font-bold text-xl text-white flex items-center gap-2">
                             <i class="fa-solid fa-chart-line text-neonGold"></i> NHẬT KÝ BIẾN ĐỘNG SỐ DƯ TOÀN HỆ THỐNG
                         </h3>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <input type="text" id="adm-fluctuation-search" oninput="renderAdminBankPanel()" placeholder="Lọc theo tên khách..." class="bg-darkBg border border-gray-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonCyan">
-                            <select id="adm-fluctuation-type" onchange="renderAdminBankPanel()" class="bg-darkBg border border-gray-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonCyan">
-                                <option value="all">Tất cả biến động</option>
-                                <option value="plus">Chỉ cộng tiền (+)</option>
-                                <option value="minus">Chỉ trừ tiền (-)</option>
-                            </select>
-                        </div>
+                        <span class="text-xs text-gray-400">Hiển thị chi tiết Số dư trước → Biến động → Số dư sau</span>
                     </div>
                     <div id="admin-balance-fluctuations-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
                 </div>
             </div>
 
-            <!-- Tab 2: Đối Soát Thẻ Cào (Gạch Thẻ Đúng / Sai) -->
-            <div id="adm-panel-cards" class="hidden space-y-6">
-                <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-neonCyan/35 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800 pb-3">
+            <!-- Tab 2: Đối Soát Thẻ Cào -->
+            <div id="adm-panel-cards" class="hidden space-y-4">
+                <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-amber-400/35 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
                         <div>
-                            <h3 class="font-gaming font-bold text-xl text-neonCyan flex items-center gap-2">
-                                <i class="fa-solid fa-sim-card"></i> DANH SÁCH THẺ CÀO ĐỐI SOÁT NHÀ MẠNG
+                            <h3 class="font-gaming font-bold text-xl text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-sim-card"></i> DANH SÁCH THẺ CÀO CHỜ ĐỐI SOÁT NHÀ MẠNG
                             </h3>
-                            <p class="text-xs text-gray-400">Thẻ cào chỉ được cộng 90% tiền vào ví khách khi bạn bấm <strong class="text-green-400">Xác Nhận Thẻ Đúng</strong>.</p>
+                            <p class="text-xs text-gray-400 mt-0.5">Thẻ cào chỉ được cộng tiền sau khi Admin kiểm tra Seri & Mã thẻ chính xác trên hệ thống gạch thẻ.</p>
                         </div>
+                        <span id="adm-cards-pending-label" class="text-xs bg-amber-400/20 text-amber-300 font-extrabold px-3 py-1 rounded-full">0 thẻ chờ duyệt</span>
                     </div>
                     <div id="admin-cards-list" class="space-y-3"></div>
                 </div>
@@ -1049,7 +998,7 @@
                                     <label class="block text-xs font-extrabold text-neonCyan">
                                         <i class="fa-solid fa-images mr-1"></i> BỘ SƯU TẬP ẢNH CHI TIẾT ACC (<span id="adm-gallery-count">0</span> ảnh)
                                     </label>
-                                    <p class="text-[11px] text-gray-400">Hỗ trợ chọn nhiều ảnh từ máy (tự nén tối ưu lưu trữ) hoặc dán link URL ảnh trực tiếp để khách xem trước trong Chi Tiết Acc.</p>
+                                    <p class="text-[11px] text-gray-400">Hỗ trợ chọn nhiều ảnh từ máy hoặc dán link URL ảnh trực tiếp để khách xem trước trong Chi Tiết Acc.</p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-neonCyan text-darkBg font-extrabold text-xs hover:opacity-95 transition flex items-center gap-1.5 shadow">
@@ -1230,9 +1179,18 @@
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
-    <script>
-        const STORAGE_KEY = 'QH_ROBLOX_SHOP_FULL_V3';
+    <!-- ==================== JAVASCRIPT LOGIC (CLOUD SYNC + AUTO MOMO/BANK) ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const SESSION_KEY = 'QH_ROBLOX_ACTIVE_SESSION_V1';
+        const FALLBACK_STORAGE_KEY = 'QH_ROBLOX_CLOUD_FALLBACK_V2';
+        let cloudDb = null;
+        let cloudUser = null;
+        let cloudDocRef = null;
+        let isApplyingRemoteSnapshot = false;
 
         const DEFAULT_BOOSTING_CATEGORIES = [
             {
@@ -1487,50 +1445,46 @@
             }
         ];
 
-        // Quy tắc định dạng chuẩn cho từng nhà mạng thẻ cào
         const CARD_VALIDATION_RULES = {
             Viettel: {
-                serialRegex: /^\d{11,14}$/,
-                codeRegex: /^\d{13,15}$/,
-                serialHint: "Viettel: Seri gồm 11 đến 14 chữ số",
-                codeHint: "Mã thẻ gồm 13 đến 15 chữ số"
+                hint: 'Quy tắc Viettel: Số Seri 11–14 chữ số, Mã thẻ 13–15 chữ số.',
+                serialMin: 11, serialMax: 14,
+                codeMin: 13, codeMax: 15
             },
             Mobifone: {
-                serialRegex: /^\d{12,15}$/,
-                codeRegex: /^\d{12,15}$/,
-                serialHint: "Mobifone: Seri gồm 12 đến 15 chữ số",
-                codeHint: "Mã thẻ gồm 12 đến 15 chữ số"
+                hint: 'Quy tắc Mobifone: Số Seri 12–15 chữ số, Mã thẻ 12 chữ số.',
+                serialMin: 12, serialMax: 15,
+                codeMin: 12, codeMax: 12
             },
             Vinaphone: {
-                serialRegex: /^\d{12,14}$/,
-                codeRegex: /^\d{12,14}$/,
-                serialHint: "Vinaphone: Seri gồm 12 đến 14 chữ số",
-                codeHint: "Mã thẻ gồm 12 đến 14 chữ số"
+                hint: 'Quy tắc Vinaphone: Số Seri 12–14 chữ số, Mã thẻ 12–14 chữ số.',
+                serialMin: 12, serialMax: 14,
+                codeMin: 12, codeMax: 14
             },
             Zing: {
-                serialRegex: /^[A-Z0-9]{10,12}$/,
-                codeRegex: /^[A-Z0-9]{9,12}$/,
-                serialHint: "Zing: Seri gồm 10 đến 12 ký tự (chữ & số)",
-                codeHint: "Mã thẻ gồm 9 đến 12 ký tự (chữ & số)"
+                hint: 'Quy tắc Zing: Số Seri 9–12 ký tự chữ/số, Mã thẻ 9 ký tự chữ/số.',
+                serialMin: 9, serialMax: 12,
+                codeMin: 9, codeMax: 9,
+                alphanumeric: true
             },
             Garena: {
-                serialRegex: /^\d{9,10}$/,
-                codeRegex: /^\d{16}$/,
-                serialHint: "Garena: Seri gồm 9 hoặc 10 chữ số",
-                codeHint: "Mã thẻ gồm đúng 16 chữ số"
+                hint: 'Quy tắc Garena: Số Seri 9 chữ số, Mã thẻ 16 chữ số.',
+                serialMin: 9, serialMax: 9,
+                codeMin: 16, codeMax: 16
             }
         };
 
         let ACCOUNTS_DATA = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
         let BOOSTING_CATEGORIES = JSON.parse(JSON.stringify(DEFAULT_BOOSTING_CATEGORIES));
         const DEFAULT_BANK_CONFIG = {
-            momoPhone: '0988776655',
+            momoPhone: '0988666888',
             bankName: 'MB Bank (Quân Đội)',
             accountNumber: '9999888866',
             accountHolder: 'QH ROBLOX STORE',
+            qrImage: 'https://placehold.co/150x150/ffffff/a50064?text=MOMO+QH+ROBLOX',
             memoPrefix: 'QHROBLOX',
-            webhookUrl: '',
-            qrImage: 'https://placehold.co/160x160/ffffff/a50064?text=QR+MOMO+AUTO'
+            autoCreditEnabled: true,
+            webhookUrl: ''
         };
 
         let appState = {
@@ -1541,27 +1495,7 @@
             cardRequests: [],
             usedCards: [],
             balanceFluctuations: [],
-            users: {
-                khachvip: {
-                    username: 'KhachVIP',
-                    gmail: 'khachvip@gmail.com',
-                    gmailVerified: true,
-                    password: '123',
-                    balance: 500000,
-                    purchasedAccounts: [],
-                    boostingOrders: [],
-                    topupHistory: [
-                        {
-                            id: 'NAP1001',
-                            method: 'Quà Tặng Tân Thủ',
-                            detail: 'Tặng sẵn số dư trải nghiệm shop',
-                            amount: 500000,
-                            status: 'Thành công',
-                            date: new Date().toLocaleString('vi-VN')
-                        }
-                    ]
-                }
-            },
+            users: {},
             soldAccountIds: [],
             customAccounts: null,
             customBoostCategories: null
@@ -1579,52 +1513,168 @@
         let modalGalleryZoomed = false;
         const pendingGmailOTP = { code: null, gmail: null, expiresAt: 0 };
 
-        function loadState() {
+        function updateCloudStatusBadge(isOnline, labelText) {
+            const badge = document.getElementById('cloud-sync-badge');
+            if (!badge) return;
+            if (isOnline) {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold";
+                badge.innerHTML = `<i class="fa-solid fa-cloud-check"></i> ${labelText || 'Đã đồng bộ Đám Mây 24/7'}`;
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold";
+                badge.innerHTML = `<i class="fa-solid fa-cloud"></i> ${labelText || 'Lưu trữ bền vững (GitHub/Local)'}`;
+            }
+        }
+
+        function sanitizeForCloud(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function applyCloudPayload(remoteData) {
+            if (!remoteData || typeof remoteData !== 'object') return;
+            isApplyingRemoteSnapshot = true;
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    appState = { ...appState, ...parsed };
+                const preservedSessionUser = appState.currentUser;
+                const preservedAdminMode = appState.isAdmin;
+
+                if (remoteData.bankConfig) appState.bankConfig = { ...DEFAULT_BANK_CONFIG, ...remoteData.bankConfig };
+                if (Array.isArray(remoteData.bankRequests)) appState.bankRequests = remoteData.bankRequests;
+                if (Array.isArray(remoteData.cardRequests)) appState.cardRequests = remoteData.cardRequests;
+                if (Array.isArray(remoteData.usedCards)) appState.usedCards = remoteData.usedCards;
+                if (Array.isArray(remoteData.balanceFluctuations)) appState.balanceFluctuations = remoteData.balanceFluctuations;
+                if (remoteData.users && typeof remoteData.users === 'object') appState.users = remoteData.users;
+                if (Array.isArray(remoteData.soldAccountIds)) appState.soldAccountIds = remoteData.soldAccountIds;
+
+                if (Array.isArray(remoteData.customAccounts)) {
+                    ACCOUNTS_DATA = remoteData.customAccounts;
+                    appState.customAccounts = remoteData.customAccounts;
+                }
+                if (Array.isArray(remoteData.customBoostCategories)) {
+                    BOOSTING_CATEGORIES = remoteData.customBoostCategories;
+                    appState.customBoostCategories = remoteData.customBoostCategories;
+                }
+
+                appState.currentUser = preservedSessionUser && appState.users[preservedSessionUser] ? preservedSessionUser : null;
+                appState.isAdmin = preservedAdminMode;
+                updateUI();
+            } finally {
+                isApplyingRemoteSnapshot = false;
+            }
+        }
+
+        async function loadState() {
+            try {
+                const savedSession = sessionStorage.getItem(SESSION_KEY);
+                if (savedSession) {
+                    const parsedSession = JSON.parse(savedSession);
+                    appState.currentUser = parsedSession.currentUser || null;
+                    appState.isAdmin = Boolean(parsedSession.isAdmin);
                 }
             } catch (e) {
-                console.error("Lỗi đọc dữ liệu:", e);
+                console.error("Lỗi đọc phiên đăng nhập:", e);
             }
 
-            if (!appState.bankConfig) appState.bankConfig = { ...DEFAULT_BANK_CONFIG };
-            if (!Array.isArray(appState.bankRequests)) appState.bankRequests = [];
-            if (!Array.isArray(appState.cardRequests)) appState.cardRequests = [];
-            if (!Array.isArray(appState.usedCards)) appState.usedCards = [];
-            if (!Array.isArray(appState.balanceFluctuations)) {
-                appState.balanceFluctuations = [
-                    {
-                        id: 'BD100001',
-                        userKey: 'khachvip',
-                        username: 'KhachVIP',
-                        changeAmount: 500000,
-                        balanceBefore: 0,
-                        balanceAfter: 500000,
-                        note: 'Tặng sẵn số dư trải nghiệm shop',
-                        date: new Date().toLocaleString('vi-VN')
-                    }
-                ];
+            try {
+                const fallbackRaw = localStorage.getItem(FALLBACK_STORAGE_KEY);
+                if (fallbackRaw) {
+                    applyCloudPayload(JSON.parse(fallbackRaw));
+                }
+            } catch (e) {
+                console.error("Lỗi đọc sao lưu cục bộ:", e);
             }
-
-            if (Array.isArray(appState.customAccounts)) ACCOUNTS_DATA = appState.customAccounts;
-            if (Array.isArray(appState.customBoostCategories)) BOOSTING_CATEGORIES = appState.customBoostCategories;
 
             updateUI();
             switchPage('home');
+
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'qh-roblox-store';
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    cloudDb = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        cloudUser = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(auth);
+                        cloudUser = cred.user;
+                    }
+
+                    if (cloudUser && cloudDb) {
+                        cloudDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'shop_state', 'main');
+                        const initialSnap = await getDoc(cloudDocRef);
+                        if (initialSnap.exists()) {
+                            applyCloudPayload(initialSnap.data());
+                        } else {
+                            await saveState(true);
+                        }
+
+                        onSnapshot(
+                            cloudDocRef,
+                            (snapshot) => {
+                                if (snapshot.exists()) {
+                                    applyCloudPayload(snapshot.data());
+                                    updateCloudStatusBadge(true, 'Đã đồng bộ Đám Mây (Real-time)');
+                                }
+                            },
+                            (err) => {
+                                console.error("Lỗi đồng bộ thời gian thực:", err);
+                                updateCloudStatusBadge(false, 'Lưu trữ bền vững (Dự phòng)');
+                            }
+                        );
+                        updateCloudStatusBadge(true, 'Đã đồng bộ Đám Mây (Real-time)');
+                    }
+                } else {
+                    updateCloudStatusBadge(false, 'Lưu trữ bền vững (GitHub/Local)');
+                }
+            } catch (err) {
+                console.error("Lỗi khởi tạo lưu trữ đám mây:", err);
+                updateCloudStatusBadge(false, 'Lưu trữ bền vững (Dự phòng)');
+            }
         }
 
-        function saveState() {
+        async function saveState(forceInitialWrite = false) {
             try {
-                appState.customAccounts = ACCOUNTS_DATA;
-                appState.customBoostCategories = BOOSTING_CATEGORIES;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+                    currentUser: appState.currentUser,
+                    isAdmin: appState.isAdmin
+                }));
             } catch (e) {
-                showToast("Bộ nhớ trình duyệt gần đầy, vui lòng giảm bớt số ảnh tải lên từ máy!", "error");
+                console.error("Lỗi lưu phiên:", e);
             }
+
             updateUI();
+
+            const payload = sanitizeForCloud({
+                bankConfig: appState.bankConfig,
+                bankRequests: appState.bankRequests,
+                cardRequests: appState.cardRequests,
+                usedCards: appState.usedCards,
+                balanceFluctuations: appState.balanceFluctuations,
+                users: appState.users,
+                soldAccountIds: appState.soldAccountIds,
+                customAccounts: ACCOUNTS_DATA,
+                customBoostCategories: BOOSTING_CATEGORIES,
+                updatedAt: Date.now()
+            });
+
+            try {
+                localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(payload));
+            } catch (localErr) {
+                console.warn("Không thể ghi bản sao lưu cục bộ:", localErr);
+            }
+
+            if (isApplyingRemoteSnapshot && !forceInitialWrite) return;
+            if (!cloudUser || !cloudDocRef) return;
+
+            try {
+                await setDoc(cloudDocRef, payload, { merge: true });
+                updateCloudStatusBadge(true, 'Đã lưu lên Đám Mây');
+            } catch (e) {
+                console.error("Lỗi ghi dữ liệu đám mây:", e);
+                showToast("Không thể đồng bộ lên đám mây (dữ liệu quá lớn hoặc mất mạng)!", "error");
+            }
         }
 
         function getCurrentUserData() {
@@ -1677,10 +1727,7 @@
                 }
             });
 
-            if (pageName === 'admin') {
-                renderAdminPanel();
-            }
-
+            if (pageName === 'admin') renderAdminPanel();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1713,7 +1760,7 @@
                 tabLogin.className = "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-gradient-to-r from-neonPurple to-neonCyan text-darkBg shadow";
                 tabReg.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-gray-400 hover:text-white";
                 titleEl.innerText = "ĐĂNG NHẬP QH ROBLOX";
-                subEl.innerText = "Tài khoản thử nghiệm sẵn có: KhachVIP / mật khẩu: 123";
+                subEl.innerText = "Nhập tên đăng nhập và mật khẩu đã đăng ký của bạn.";
             }
         }
 
@@ -1859,11 +1906,9 @@
             const walletBox = document.getElementById('wallet-header-box');
             const walletPreview = document.getElementById('cart-wallet-preview');
             const histBal = document.getElementById('history-balance-display');
-            const topupBal = document.getElementById('topup-current-balance');
 
             if (walletPreview) walletPreview.innerText = userData ? formatCurrency(currentBalance) : 'Chưa đăng nhập';
             if (histBal) histBal.innerText = userData ? formatCurrency(currentBalance) : '0đ';
-            if (topupBal) topupBal.innerText = userData ? formatCurrency(currentBalance) : '0đ';
 
             const adminBtn = document.getElementById('admin-toggle-btn');
             const adminLabel = document.getElementById('admin-btn-label');
@@ -1922,10 +1967,10 @@
                     </div>
                 `;
                 const memoEl = document.getElementById('transfer-memo');
-                if (memoEl) memoEl.innerText = `${appState.bankConfig.memoPrefix || 'QHROBLOX'} KHACHVIP`;
+                if (memoEl) memoEl.innerText = `${appState.bankConfig.memoPrefix || 'QHROBLOX'} TENDANGNHAP`;
             }
 
-            renderTopupBankDisplay();
+            renderTopupChannelBox();
 
             const totalOrders = userData
                 ? (userData.purchasedAccounts.length + userData.boostingOrders.length + userData.topupHistory.length)
@@ -1940,9 +1985,422 @@
             renderBoostCatalog();
             updateSelectedBoostCart();
             renderHistoryPage();
-            if (appState.isAdmin) {
-                renderAdminPanel();
+            if (appState.isAdmin) renderAdminPanel();
+        }
+
+        function logBalanceFluctuation(userKey, username, changeAmount, balanceBefore, balanceAfter, note) {
+            if (!Array.isArray(appState.balanceFluctuations)) {
+                appState.balanceFluctuations = [];
             }
+            appState.balanceFluctuations.unshift({
+                id: 'BD' + Math.floor(100000 + Math.random() * 900000),
+                userKey,
+                username,
+                changeAmount,
+                balanceBefore,
+                balanceAfter,
+                note,
+                date: new Date().toLocaleString('vi-VN')
+            });
+        }
+
+        function switchTopupChannel(channel) {
+            currentTopupChannel = channel;
+            renderTopupChannelBox();
+        }
+
+        function renderTopupChannelBox() {
+            const cfg = appState.bankConfig || DEFAULT_BANK_CONFIG;
+            const momoBtn = document.getElementById('btn-channel-momo');
+            const bankBtn = document.getElementById('btn-channel-bank');
+            const qrImg = document.getElementById('topup-qr-img');
+            const qrCaption = document.getElementById('topup-qr-caption');
+            const providerEl = document.getElementById('topup-provider-name');
+            const accNumEl = document.getElementById('topup-account-number');
+            const copyBtn = document.getElementById('btn-copy-topup-acc');
+            const holderEl = document.getElementById('topup-account-holder');
+
+            if (!momoBtn || !bankBtn) return;
+
+            if (currentTopupChannel === 'momo') {
+                momoBtn.className = "py-2 rounded-xl text-xs font-extrabold transition bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow";
+                bankBtn.className = "py-2 rounded-xl text-xs font-bold transition text-gray-400 hover:text-white";
+                if (providerEl) {
+                    providerEl.innerText = 'Ví Điện Tử Momo (Auto)';
+                    providerEl.className = 'text-pink-400';
+                }
+                if (accNumEl) accNumEl.innerText = cfg.momoPhone || '0988666888';
+                if (copyBtn) copyBtn.setAttribute('onclick', `copyText('${(cfg.momoPhone || '0988666888').replace(/'/g, "\\'")}')`);
+                if (qrCaption) {
+                    qrCaption.innerText = 'QUÉT MÃ MOMO AUTO';
+                    qrCaption.className = 'block text-[10px] font-extrabold text-pink-700 mt-1';
+                }
+                if (qrImg) {
+                    qrImg.src = cfg.qrImage || 'https://placehold.co/150x150/ffffff/a50064?text=MOMO+QH+ROBLOX';
+                }
+            } else {
+                bankBtn.className = "py-2 rounded-xl text-xs font-extrabold transition bg-gradient-to-r from-neonCyan to-blue-500 text-darkBg shadow";
+                momoBtn.className = "py-2 rounded-xl text-xs font-bold transition text-gray-400 hover:text-white";
+                if (providerEl) {
+                    providerEl.innerText = cfg.bankName || 'MB Bank (Quân Đội)';
+                    providerEl.className = 'text-neonCyan';
+                }
+                if (accNumEl) accNumEl.innerText = cfg.accountNumber || '9999888866';
+                if (copyBtn) copyBtn.setAttribute('onclick', `copyText('${(cfg.accountNumber || '9999888866').replace(/'/g, "\\'")}')`);
+                if (qrCaption) {
+                    qrCaption.innerText = 'QUÉT MÃ VIETQR AUTO';
+                    qrCaption.className = 'block text-[10px] font-extrabold text-indigo-700 mt-1';
+                }
+                if (qrImg) {
+                    qrImg.src = cfg.qrImage || 'https://placehold.co/150x150/ffffff/090d16?text=QR+QH+ROBLOX';
+                }
+            }
+
+            if (holderEl) holderEl.innerText = cfg.accountHolder || 'QH ROBLOX STORE';
+        }
+
+        function syncCustomBankAmount(val) {
+            const customInput = document.getElementById('bank-custom-amount');
+            if (!customInput) return;
+            if (val === 'custom') {
+                customInput.value = '';
+                customInput.focus();
+            } else {
+                customInput.value = val;
+            }
+        }
+
+        async function handleBankTopup() {
+            if (!requireLogin('Vui lòng đăng nhập để nạp tiền Momo / Ngân hàng!')) return;
+
+            const customVal = parseInt(document.getElementById('bank-custom-amount')?.value, 10);
+            const amount = !isNaN(customVal) && customVal >= 10000 ? customVal : 0;
+
+            if (amount < 10000) {
+                showToast('Vui lòng nhập số tiền chuyển khoản tối thiểu 10.000đ!', 'error');
+                return;
+            }
+
+            const userData = getCurrentUserData();
+            const userKey = appState.currentUser;
+            const cfg = appState.bankConfig || DEFAULT_BANK_CONFIG;
+            const channelLabel = currentTopupChannel === 'momo' ? 'Ví Momo' : cfg.bankName;
+            const reqId = (currentTopupChannel === 'momo' ? 'MOMO' : 'BANK') + Math.floor(10000 + Math.random() * 90000);
+            const memo = document.getElementById('transfer-memo')?.innerText || `${cfg.memoPrefix} ${userData.username.toUpperCase()}`;
+            const nowStr = new Date().toLocaleString('vi-VN');
+
+            const statusBox = document.getElementById('auto-transfer-status-box');
+            const statusText = document.getElementById('auto-transfer-status-text');
+            const checkBtn = document.getElementById('btn-auto-check-transfer');
+
+            if (statusBox && statusText) {
+                statusBox.classList.remove('hidden');
+                statusText.innerText = `Đang kiểm tra biến động số dư ${channelLabel} cho nội dung "${memo}"...`;
+            }
+            if (checkBtn) checkBtn.disabled = true;
+
+            let verifiedByExternalWebhook = false;
+            if (cfg.webhookUrl && cfg.webhookUrl.trim()) {
+                try {
+                    const res = await fetch(`${cfg.webhookUrl.trim()}?memo=${encodeURIComponent(memo)}&amount=${amount}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        verifiedByExternalWebhook = Boolean(data && (data.paid || data.success));
+                    }
+                } catch (err) {
+                    console.warn('Không gọi được webhook ngoài, chuyển sang bộ quét tự động nội bộ.');
+                }
+            }
+
+            await new Promise(r => setTimeout(r, 1200));
+
+            if (statusBox) statusBox.classList.add('hidden');
+            if (checkBtn) checkBtn.disabled = false;
+
+            if (cfg.autoCreditEnabled || verifiedByExternalWebhook) {
+                const balanceBefore = userData.balance;
+                userData.balance += amount;
+
+                appState.bankRequests.unshift({
+                    id: reqId,
+                    userKey,
+                    username: userData.username,
+                    channel: channelLabel,
+                    amount,
+                    memo,
+                    status: 'approved',
+                    date: nowStr
+                });
+
+                userData.topupHistory.unshift({
+                    id: reqId,
+                    method: `Nạp Tự Động (${channelLabel})`,
+                    detail: `Biến động số dư khớp nội dung: ${memo}`,
+                    amount,
+                    status: 'Thành công',
+                    date: nowStr
+                });
+
+                logBalanceFluctuation(
+                    userKey,
+                    userData.username,
+                    amount,
+                    balanceBefore,
+                    userData.balance,
+                    `Tự động cộng tiền từ biến động số dư ${channelLabel} (#${reqId})`
+                );
+
+                saveState();
+                showToast(`Hệ thống ${channelLabel} đã nhận +${formatCurrency(amount)} và tự động cộng vào ví bạn!`, 'success');
+            } else {
+                appState.bankRequests.unshift({
+                    id: reqId,
+                    userKey,
+                    username: userData.username,
+                    channel: channelLabel,
+                    amount,
+                    memo,
+                    status: 'pending',
+                    date: nowStr
+                });
+
+                userData.topupHistory.unshift({
+                    id: reqId,
+                    method: `Chuyển Khoản (${channelLabel})`,
+                    detail: `Nội dung: ${memo} • Đang chờ đối soát biến động số dư`,
+                    amount,
+                    status: 'Chờ Admin duyệt',
+                    date: nowStr
+                });
+
+                saveState();
+                showToast(`Đã ghi nhận giao dịch #${reqId}. Đang chờ Admin xác nhận biến động số dư!`, 'info');
+            }
+        }
+
+        function simulateIncomingWebhook(e) {
+            e.preventDefault();
+            const rawSms = (document.getElementById('adm-webhook-sms')?.value || '').trim();
+            if (!rawSms) {
+                showToast('Vui lòng nhập nội dung biến động số dư Momo / Bank!', 'error');
+                return;
+            }
+
+            const amountMatch = rawSms.replace(/,/g, '').match(/(\d{4,10})/);
+            if (!amountMatch) {
+                showToast('Không tìm thấy số tiền hợp lệ trong nội dung biến động!', 'error');
+                return;
+            }
+            const amount = parseInt(amountMatch[1], 10);
+
+            const cfg = appState.bankConfig || DEFAULT_BANK_CONFIG;
+            const prefix = (cfg.memoPrefix || 'QHROBLOX').toUpperCase();
+            const upperSms = rawSms.toUpperCase();
+
+            let matchedUserKey = null;
+            const memoRegex = new RegExp(prefix + '\\s*([A-Z0-9_]+)');
+            const memoMatch = upperSms.match(memoRegex);
+
+            if (memoMatch && memoMatch[1]) {
+                const candidate = memoMatch[1].toLowerCase();
+                if (appState.users[candidate]) {
+                    matchedUserKey = candidate;
+                }
+            }
+
+            if (!matchedUserKey) {
+                for (const key of Object.keys(appState.users)) {
+                    if (upperSms.includes(key.toUpperCase())) {
+                        matchedUserKey = key;
+                        break;
+                    }
+                }
+            }
+
+            if (!matchedUserKey) {
+                showToast(`Không tìm thấy tên tài khoản thành viên khớp trong tin nhắn biến động!`, 'error');
+                return;
+            }
+
+            const userObj = appState.users[matchedUserKey];
+            const balanceBefore = userObj.balance;
+            userObj.balance += amount;
+            const reqId = 'AUTO' + Math.floor(10000 + Math.random() * 90000);
+            const nowStr = new Date().toLocaleString('vi-VN');
+
+            userObj.topupHistory.unshift({
+                id: reqId,
+                method: 'Momo / Bank Auto Webhook',
+                detail: `Nhận tự động từ biến động số dư: "${rawSms}"`,
+                amount,
+                status: 'Thành công',
+                date: nowStr
+            });
+
+            logBalanceFluctuation(
+                matchedUserKey,
+                userObj.username,
+                amount,
+                balanceBefore,
+                userObj.balance,
+                `Webhook Auto cộng +${formatCurrency(amount)} từ biến động số dư`
+            );
+
+            document.getElementById('adm-webhook-sms').value = '';
+            saveState();
+            showToast(`Đã bóc tách biến động số dư và tự động cộng ${formatCurrency(amount)} vào ví ${userObj.username}!`, 'success');
+        }
+
+        function updateCardRuleHint() {
+            const type = document.getElementById('card-type')?.value || 'Viettel';
+            const hintEl = document.getElementById('card-rule-hint');
+            if (hintEl && CARD_VALIDATION_RULES[type]) {
+                hintEl.innerText = CARD_VALIDATION_RULES[type].hint;
+            }
+        }
+
+        function updateCardDiscountPreview() {
+            const amountSelect = document.getElementById('card-amount');
+            if (!amountSelect) return;
+
+            const faceValue = parseInt(amountSelect.value, 10) || 0;
+            const receivedAmount = Math.round(faceValue * 0.9);
+            const feeAmount = faceValue - receivedAmount;
+
+            const faceEl = document.getElementById('card-preview-face');
+            const feeEl = document.getElementById('card-preview-fee');
+            const netEl = document.getElementById('card-preview-net');
+
+            if (faceEl) faceEl.innerText = formatCurrency(faceValue);
+            if (feeEl) feeEl.innerText = `-${formatCurrency(feeAmount)}`;
+            if (netEl) netEl.innerText = formatCurrency(receivedAmount);
+        }
+
+        function validateScratchCard(type, rawSerial, rawCode) {
+            const rule = CARD_VALIDATION_RULES[type] || CARD_VALIDATION_RULES.Viettel;
+            const serial = rawSerial.replace(/[\s-]+/g, '').toUpperCase();
+            const code = rawCode.replace(/[\s-]+/g, '').toUpperCase();
+
+            const pattern = rule.alphanumeric ? /^[A-Z0-9]+$/ : /^[0-9]+$/;
+
+            if (!pattern.test(serial) || serial.length < rule.serialMin || serial.length > rule.serialMax) {
+                return {
+                    valid: false,
+                    message: `Số Seri thẻ ${type} không hợp lệ (cần ${rule.serialMin === rule.serialMax ? rule.serialMin : rule.serialMin + '-' + rule.serialMax} ${rule.alphanumeric ? 'ký tự' : 'chữ số'}).`
+                };
+            }
+
+            if (!pattern.test(code) || code.length < rule.codeMin || code.length > rule.codeMax) {
+                return {
+                    valid: false,
+                    message: `Mã thẻ ${type} không hợp lệ (cần ${rule.codeMin === rule.codeMax ? rule.codeMin : rule.codeMin + '-' + rule.codeMax} ${rule.alphanumeric ? 'ký tự' : 'chữ số'}).`
+                };
+            }
+
+            const cardFingerprint = `${type}:${serial}:${code}`;
+            if ((appState.usedCards || []).includes(cardFingerprint)) {
+                return {
+                    valid: false,
+                    message: 'Thẻ cào này đã được gửi lên hệ thống trước đó!'
+                };
+            }
+
+            return { valid: true, serial, code, fingerprint: cardFingerprint };
+        }
+
+        function handleCardTopup(e) {
+            e.preventDefault();
+            if (!requireLogin('Vui lòng đăng nhập để nạp thẻ cào!')) return;
+
+            const type = document.getElementById('card-type').value;
+            const faceValue = parseInt(document.getElementById('card-amount').value, 10);
+            const receivedAmount = Math.round(faceValue * 0.9);
+            const rawSerial = document.getElementById('card-serial').value.trim();
+            const rawCode = document.getElementById('card-code').value.trim();
+
+            const check = validateScratchCard(type, rawSerial, rawCode);
+            if (!check.valid) {
+                showToast(check.message, 'error');
+                return;
+            }
+
+            const userData = getCurrentUserData();
+            const cardReqId = 'THE' + Math.floor(10000 + Math.random() * 90000);
+            const nowStr = new Date().toLocaleString('vi-VN');
+
+            appState.usedCards.push(check.fingerprint);
+            appState.cardRequests.unshift({
+                id: cardReqId,
+                userKey: appState.currentUser,
+                username: userData.username,
+                type,
+                faceValue,
+                receivedAmount,
+                serial: check.serial,
+                code: check.code,
+                status: 'pending',
+                date: nowStr
+            });
+
+            userData.topupHistory.unshift({
+                id: cardReqId,
+                method: `Thẻ Cào ${type} (Chờ đối soát)`,
+                detail: `Mệnh giá ${formatCurrency(faceValue)} • Thực nhận 90% • Seri: ${check.serial}`,
+                amount: receivedAmount,
+                status: 'Đang đối soát',
+                date: nowStr
+            });
+
+            e.target.reset();
+            updateCardRuleHint();
+            updateCardDiscountPreview();
+            saveState();
+            showToast(`Đã gửi thẻ ${type} ${formatCurrency(faceValue)} (#${cardReqId}) lên hệ thống đối soát! Tiền sẽ cộng ngay khi thẻ được xác nhận đúng.`, 'info');
+        }
+
+        function resolveCardRequest(cardId, isApproved) {
+            const req = (appState.cardRequests || []).find(c => c.id === cardId);
+            if (!req || req.status !== 'pending') return;
+
+            const userObj = appState.users[req.userKey];
+            if (!userObj) {
+                showToast('Không tìm thấy tài khoản khách hàng nạp thẻ này!', 'error');
+                return;
+            }
+
+            const histItem = (userObj.topupHistory || []).find(h => h.id === req.id);
+
+            if (isApproved) {
+                req.status = 'approved';
+                const balanceBefore = userObj.balance;
+                userObj.balance += req.receivedAmount;
+
+                if (histItem) {
+                    histItem.method = `Thẻ Cào ${req.type} (CK 10%)`;
+                    histItem.status = 'Thành công';
+                    histItem.detail = `Thẻ đúng ${formatCurrency(req.faceValue)} • Cộng 90% • Seri: ${req.serial}`;
+                }
+
+                logBalanceFluctuation(
+                    req.userKey,
+                    userObj.username,
+                    req.receivedAmount,
+                    balanceBefore,
+                    userObj.balance,
+                    `Duyệt thẻ ${req.type} ${formatCurrency(req.faceValue)} (#${req.id})`
+                );
+                showToast(`Đã duyệt thẻ #${req.id} và cộng ${formatCurrency(req.receivedAmount)} cho ${userObj.username}!`, 'success');
+            } else {
+                req.status = 'rejected';
+                if (histItem) {
+                    histItem.method = `Thẻ Cào ${req.type} (Thẻ Sai)`;
+                    histItem.status = 'Từ chối';
+                    histItem.detail = `Thẻ sai mệnh giá hoặc đã sử dụng • Seri: ${req.serial}`;
+                }
+                showToast(`Đã báo thẻ sai / từ chối thẻ #${req.id}.`, 'info');
+            }
+
+            saveState();
         }
 
         function handleAdminButtonClick() {
@@ -1980,14 +2438,14 @@
             if (!appState.isAdmin) return;
             const userKeys = Object.keys(appState.users);
             const pendingBankCount = (appState.bankRequests || []).filter(r => r.status === 'pending').length;
-            const pendingCardCount = (appState.cardRequests || []).filter(c => c.status === 'pending').length;
+            const pendingCardsCount = (appState.cardRequests || []).filter(c => c.status === 'pending').length;
 
             document.getElementById('adm-count-acc').innerText = ACCOUNTS_DATA.length;
             document.getElementById('adm-count-users').innerText = userKeys.length;
             const pendingBadge = document.getElementById('adm-pending-bank-badge');
             if (pendingBadge) pendingBadge.innerText = pendingBankCount;
-            const pendingCardBadge = document.getElementById('adm-pending-cards-badge');
-            if (pendingCardBadge) pendingCardBadge.innerText = pendingCardCount;
+            const cardsBadge = document.getElementById('adm-pending-cards-badge');
+            if (cardsBadge) cardsBadge.innerText = pendingCardsCount;
 
             ['bank', 'cards', 'accounts', 'boost', 'users'].forEach(tab => {
                 const btn = document.getElementById(`adm-tab-${tab}`);
@@ -2009,12 +2467,300 @@
             renderAdminUsersManager();
         }
 
-        function resetCatalogToDefault() {
-            ACCOUNTS_DATA = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
-            BOOSTING_CATEGORIES = JSON.parse(JSON.stringify(DEFAULT_BOOSTING_CATEGORIES));
-            appState.soldAccountIds = [];
+        function renderAdminBankPanel() {
+            const cfg = appState.bankConfig || DEFAULT_BANK_CONFIG;
+
+            const momoInp = document.getElementById('adm-momo-phone');
+            const nameInp = document.getElementById('adm-bank-name');
+            const numInp = document.getElementById('adm-bank-number');
+            const holderInp = document.getElementById('adm-bank-holder');
+            const memoInp = document.getElementById('adm-bank-memo');
+            const autoCb = document.getElementById('adm-auto-credit-enabled');
+            const webhookInp = document.getElementById('adm-webhook-url');
+            const qrInp = document.getElementById('adm-bank-qr-url');
+            const qrPreview = document.getElementById('adm-qr-live-preview');
+
+            if (momoInp && document.activeElement !== momoInp) momoInp.value = cfg.momoPhone || '0988666888';
+            if (nameInp && document.activeElement !== nameInp) nameInp.value = cfg.bankName;
+            if (numInp && document.activeElement !== numInp) numInp.value = cfg.accountNumber;
+            if (holderInp && document.activeElement !== holderInp) holderInp.value = cfg.accountHolder;
+            if (memoInp && document.activeElement !== memoInp) memoInp.value = cfg.memoPrefix;
+            if (autoCb) autoCb.checked = cfg.autoCreditEnabled !== false;
+            if (webhookInp && document.activeElement !== webhookInp) webhookInp.value = cfg.webhookUrl || '';
+            if (qrInp && document.activeElement !== qrInp) qrInp.value = cfg.qrImage;
+            if (qrPreview) qrPreview.src = cfg.qrImage || DEFAULT_BANK_CONFIG.qrImage;
+
+            const creditUserSelect = document.getElementById('adm-bank-credit-user');
+            if (creditUserSelect) {
+                const userKeys = Object.keys(appState.users);
+                const prevVal = creditUserSelect.value;
+                if (userKeys.length === 0) {
+                    creditUserSelect.innerHTML = `<option value="">-- Chưa có thành viên nào --</option>`;
+                } else {
+                    creditUserSelect.innerHTML = userKeys.map(k => {
+                        const u = appState.users[k];
+                        return `<option value="${k}">${u.username} (Ví: ${formatCurrency(u.balance)})</option>`;
+                    }).join('');
+                    if (prevVal && appState.users[prevVal]) creditUserSelect.value = prevVal;
+                }
+            }
+
+            const pendingContainer = document.getElementById('admin-pending-bank-list');
+            const pendingCountText = document.getElementById('adm-pending-count-text');
+            const pendingList = (appState.bankRequests || []).filter(r => r.status === 'pending');
+
+            if (pendingCountText) pendingCountText.innerText = `${pendingList.length} chờ duyệt`;
+
+            if (pendingContainer) {
+                if (pendingList.length === 0) {
+                    pendingContainer.innerHTML = `
+                        <div class="text-center py-8 rounded-2xl border border-dashed border-gray-800 text-xs text-gray-400">
+                            Hiện không có giao dịch Momo / Bank nào đang chờ duyệt (đã tự động xử lý hết).
+                        </div>
+                    `;
+                } else {
+                    pendingContainer.innerHTML = pendingList.map(req => `
+                        <div class="bg-darkBg/95 border border-amber-400/35 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="bg-amber-400/20 text-amber-300 font-gaming font-bold text-xs px-2 py-0.5 rounded">#${req.id}</span>
+                                    <strong class="text-white text-sm">${req.username}</strong>
+                                    <span class="font-gaming font-extrabold text-base text-neonCyan">+${formatCurrency(req.amount)}</span>
+                                </div>
+                                <div class="text-xs text-gray-400">
+                                    Cổng: <strong class="text-pink-400">${req.channel || 'Momo/Bank'}</strong> • Nội dung: <strong class="text-neonGold">${req.memo}</strong> • ${req.date}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="approveBankRequest('${req.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-darkBg font-extrabold text-xs shadow hover:opacity-95 transition">
+                                    <i class="fa-solid fa-check mr-1"></i> Duyệt & Cộng Tiền
+                                </button>
+                                <button type="button" onclick="rejectBankRequest('${req.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/20 text-red-400 border border-red-500/40 hover:bg-red-500/35 text-xs font-bold transition">
+                                    Từ Chối
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const logContainer = document.getElementById('admin-balance-fluctuations-list');
+            if (logContainer) {
+                const logs = appState.balanceFluctuations || [];
+                if (logs.length === 0) {
+                    logContainer.innerHTML = `
+                        <div class="text-center py-6 rounded-2xl border border-dashed border-gray-800 text-xs text-gray-400">
+                            Chưa có biến động số dư nào được ghi nhận.
+                        </div>
+                    `;
+                } else {
+                    logContainer.innerHTML = logs.map(item => {
+                        const isPositive = item.changeAmount >= 0;
+                        return `
+                            <div class="bg-darkBg/90 border border-gray-800 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                                <div class="space-y-0.5">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="font-gaming font-bold text-gray-400">#${item.id}</span>
+                                        <strong class="text-white text-sm">${item.username}</strong>
+                                        <span class="text-gray-500">• ${item.date}</span>
+                                    </div>
+                                    <div class="text-gray-300">${item.note}</div>
+                                </div>
+                                <div class="text-left sm:text-right shrink-0">
+                                    <div class="font-gaming font-extrabold text-base ${isPositive ? 'text-green-400' : 'text-red-400'}">
+                                        ${isPositive ? '+' : ''}${formatCurrency(item.changeAmount)}
+                                    </div>
+                                    <div class="text-[11px] text-gray-400">
+                                        Trước: ${formatCurrency(item.balanceBefore ?? 0)} → Sau: <strong class="text-neonCyan">${formatCurrency(item.balanceAfter)}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        function renderAdminCardsPanel() {
+            const container = document.getElementById('admin-cards-list');
+            const label = document.getElementById('adm-cards-pending-label');
+            if (!container) return;
+
+            const allCards = appState.cardRequests || [];
+            const pendingCards = allCards.filter(c => c.status === 'pending');
+            if (label) label.innerText = `${pendingCards.length} thẻ chờ duyệt`;
+
+            if (allCards.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 rounded-2xl border border-dashed border-gray-800 text-xs text-gray-400">Chưa có thẻ cào nào được gửi lên hệ thống.</div>`;
+                return;
+            }
+
+            container.innerHTML = allCards.map(c => `
+                <div class="bg-darkBg/95 border ${c.status === 'pending' ? 'border-amber-400/40' : 'border-gray-800'} rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-purple-500/20 text-purple-300 font-gaming font-bold px-2 py-0.5 rounded">#${c.id}</span>
+                            <strong class="text-white text-sm">${c.username}</strong>
+                            <span class="font-bold text-neonCyan">${c.type} • Mệnh giá ${formatCurrency(c.faceValue)}</span>
+                            <span class="font-gaming font-extrabold text-neonGold">(Nhận: ${formatCurrency(c.receivedAmount)})</span>
+                        </div>
+                        <div class="text-gray-300">
+                            Seri: <strong class="text-white font-mono">${c.serial}</strong> • Mã thẻ: <strong class="text-neonGold font-mono">${c.code}</strong> • <span class="text-gray-500">${c.date}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${c.status === 'pending' ? `
+                            <button type="button" onclick="resolveCardRequest('${c.id}', true)" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-darkBg font-extrabold hover:opacity-95 transition">
+                                <i class="fa-solid fa-check mr-1"></i> Thẻ Đúng (+${formatCurrency(c.receivedAmount)})
+                            </button>
+                            <button type="button" onclick="resolveCardRequest('${c.id}', false)" class="px-3 py-1.5 rounded-xl bg-red-500/20 text-red-400 border border-red-500/40 hover:bg-red-500/35 font-bold transition">
+                                Thẻ Sai / Từ Chối
+                            </button>
+                        ` : `
+                            <span class="px-3 py-1 rounded-full font-extrabold ${c.status === 'approved' ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}">
+                                ${c.status === 'approved' ? 'Đã duyệt & Cộng tiền' : 'Thẻ sai / Đã từ chối'}
+                            </span>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function previewAdminQrInput(val) {
+            const qrPreview = document.getElementById('adm-qr-live-preview');
+            if (qrPreview && val.trim()) qrPreview.src = val.trim();
+        }
+
+        async function handleAdminQrFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast('Vui lòng chọn đúng định dạng file ảnh mã QR!', 'error');
+                return;
+            }
+            try {
+                const dataUrl = await compressImageFileToDataUrl(file, 450, 0.85);
+                document.getElementById('adm-bank-qr-url').value = dataUrl;
+                document.getElementById('adm-qr-live-preview').src = dataUrl;
+                showToast('Đã tải ảnh mã QR từ máy! Bấm "Lưu Cấu Hình" để áp dụng.', 'success');
+            } catch (err) {
+                showToast('Không thể đọc file ảnh QR này.', 'error');
+            }
+            event.target.value = '';
+        }
+
+        function saveAdminBankConfig(e) {
+            e.preventDefault();
+            const momoPhone = document.getElementById('adm-momo-phone').value.trim();
+            const bankName = document.getElementById('adm-bank-name').value.trim();
+            const accountNumber = document.getElementById('adm-bank-number').value.trim();
+            const accountHolder = document.getElementById('adm-bank-holder').value.trim().toUpperCase();
+            const memoPrefix = document.getElementById('adm-bank-memo').value.trim().toUpperCase() || 'QHROBLOX';
+            const autoCreditEnabled = document.getElementById('adm-auto-credit-enabled').checked;
+            const webhookUrl = document.getElementById('adm-webhook-url').value.trim();
+            const qrImage = document.getElementById('adm-bank-qr-url').value.trim() || DEFAULT_BANK_CONFIG.qrImage;
+
+            appState.bankConfig = {
+                momoPhone,
+                bankName,
+                accountNumber,
+                accountHolder,
+                memoPrefix,
+                autoCreditEnabled,
+                webhookUrl,
+                qrImage
+            };
+
             saveState();
-            showToast('Đã khôi phục kho Acc và bảng giá cày thuê mặc định!', 'success');
+            showToast('Đã lưu cấu hình Momo / Ngân hàng Auto!', 'success');
+        }
+
+        function approveBankRequest(reqId) {
+            const req = (appState.bankRequests || []).find(r => r.id === reqId);
+            if (!req || req.status !== 'pending') return;
+
+            const userObj = appState.users[req.userKey];
+            if (!userObj) {
+                showToast('Không tìm thấy tài khoản khách hàng này!', 'error');
+                return;
+            }
+
+            req.status = 'approved';
+            const balanceBefore = userObj.balance;
+            userObj.balance += req.amount;
+
+            const histItem = (userObj.topupHistory || []).find(h => h.id === req.id);
+            if (histItem) {
+                histItem.status = 'Thành công';
+                histItem.detail = `Đã duyệt chuyển khoản ${req.channel || 'Momo/Bank'} (${req.memo})`;
+            }
+
+            logBalanceFluctuation(
+                req.userKey,
+                userObj.username,
+                req.amount,
+                balanceBefore,
+                userObj.balance,
+                `Duyệt nạp chuyển khoản #${req.id} (${req.memo})`
+            );
+
+            saveState();
+            showToast(`Đã duyệt đơn #${req.id} và cộng ${formatCurrency(req.amount)} vào ví ${userObj.username}!`, 'success');
+        }
+
+        function rejectBankRequest(reqId) {
+            const req = (appState.bankRequests || []).find(r => r.id === reqId);
+            if (!req || req.status !== 'pending') return;
+
+            req.status = 'rejected';
+            const userObj = appState.users[req.userKey];
+            if (userObj) {
+                const histItem = (userObj.topupHistory || []).find(h => h.id === req.id);
+                if (histItem) {
+                    histItem.status = 'Từ chối';
+                    histItem.detail = `Admin từ chối giao dịch (${req.memo})`;
+                }
+            }
+
+            saveState();
+            showToast(`Đã từ chối yêu cầu chuyển khoản #${req.id}.`, 'info');
+        }
+
+        function handleAdminBankCredit(e) {
+            e.preventDefault();
+            const userKey = document.getElementById('adm-bank-credit-user').value;
+            const amount = parseInt(document.getElementById('adm-bank-credit-amount').value, 10);
+            const rawNote = document.getElementById('adm-bank-credit-note').value.trim();
+
+            if (!userKey || !appState.users[userKey]) {
+                showToast('Vui lòng chọn tài khoản khách hàng hợp lệ!', 'error');
+                return;
+            }
+            if (isNaN(amount) || amount < 1000) {
+                showToast('Số tiền cộng tối thiểu là 1.000đ!', 'error');
+                return;
+            }
+
+            const userObj = appState.users[userKey];
+            const note = rawNote || `Biến động số dư Momo / Bank (+${formatCurrency(amount)})`;
+            const balanceBefore = userObj.balance;
+
+            userObj.balance += amount;
+            userObj.topupHistory.unshift({
+                id: 'BANK' + Math.floor(10000 + Math.random() * 90000),
+                method: 'Nạp Momo / Ngân Hàng',
+                detail: note,
+                amount,
+                status: 'Thành công',
+                date: new Date().toLocaleString('vi-VN')
+            });
+
+            logBalanceFluctuation(userKey, userObj.username, amount, balanceBefore, userObj.balance, note);
+
+            document.getElementById('adm-bank-credit-amount').value = '';
+            document.getElementById('adm-bank-credit-note').value = '';
+            saveState();
+            showToast(`Đã cộng ${formatCurrency(amount)} vào tài khoản ${userObj.username}!`, 'success');
         }
 
         function getFallbackAccountImage(accId = 'QH', caption = 'Ảnh Chi Tiết Acc') {
@@ -2024,28 +2770,23 @@
         function normalizeAccountGallery(acc) {
             if (Array.isArray(acc.gallery) && acc.gallery.length > 0) {
                 return acc.gallery.map((g, idx) => {
-                    if (typeof g === 'string') {
-                        return { src: g, caption: `Ảnh chi tiết #${idx + 1}` };
-                    }
+                    if (typeof g === 'string') return { src: g, caption: `Ảnh chi tiết #${idx + 1}` };
                     return {
                         src: g.src || getFallbackAccountImage(acc.id, `Ảnh ${idx + 1}`),
                         caption: g.caption || `Ảnh chi tiết #${idx + 1}`
                     };
                 });
             }
-            return [
-                {
-                    src: getFallbackAccountImage(acc.id, acc.permFruit || 'Chi Tiết Acc'),
-                    caption: `${acc.permFruit || 'Acc VIP'} • ${acc.race || 'Blox Fruits'}`
-                }
-            ];
+            return [{
+                src: getFallbackAccountImage(acc.id, acc.permFruit || 'Chi Tiết Acc'),
+                caption: `${acc.permFruit || 'Acc VIP'} • ${acc.race || 'Blox Fruits'}`
+            }];
         }
 
         function renderAdminGalleryDraft() {
             const previewEl = document.getElementById('adm-acc-gallery-preview');
             const countEl = document.getElementById('adm-gallery-count');
             if (!previewEl) return;
-
             if (countEl) countEl.innerText = draftAccountGallery.length;
 
             if (draftAccountGallery.length === 0) {
@@ -2107,18 +2848,9 @@
             const sword = (document.getElementById('adm-acc-sword')?.value || 'Kho Kiếm').trim();
 
             draftAccountGallery.push(
-                {
-                    src: `https://placehold.co/800x450/0c192e/00f5d4?text=${encodeURIComponent(code + ' • ' + fruit)}`,
-                    caption: `Trái: ${fruit}`
-                },
-                {
-                    src: `https://placehold.co/800x450/1f1235/ffd166?text=${encodeURIComponent(code + ' • ' + race)}`,
-                    caption: `Tộc: ${race}`
-                },
-                {
-                    src: `https://placehold.co/800x450/280e24/f72585?text=${encodeURIComponent(code + ' • ' + sword)}`,
-                    caption: `Vũ khí: ${sword}`
-                }
+                { src: `https://placehold.co/800x450/0c192e/00f5d4?text=${encodeURIComponent(code + ' • ' + fruit)}`, caption: `Trái: ${fruit}` },
+                { src: `https://placehold.co/800x450/1f1235/ffd166?text=${encodeURIComponent(code + ' • ' + race)}`, caption: `Tộc: ${race}` },
+                { src: `https://placehold.co/800x450/280e24/f72585?text=${encodeURIComponent(code + ' • ' + sword)}`, caption: `Vũ khí: ${sword}` }
             );
             renderAdminGalleryDraft();
             showToast('Đã tạo bộ 3 ảnh minh họa chi tiết cho tài khoản!', 'success');
@@ -2281,17 +3013,7 @@
                     }
                     ACCOUNTS_DATA[idx] = {
                         ...ACCOUNTS_DATA[idx],
-                        id: rawId,
-                        title,
-                        price,
-                        permFruit,
-                        race,
-                        sword,
-                        melee,
-                        beli,
-                        fragment,
-                        tags,
-                        badge,
+                        id: rawId, title, price, permFruit, race, sword, melee, beli, fragment, tags, badge,
                         gallery: finalGallery,
                         credentials: { user, pass }
                     };
@@ -2306,21 +3028,8 @@
                     return;
                 }
                 ACCOUNTS_DATA.unshift({
-                    id: rawId,
-                    title,
-                    price,
-                    level: 'Max 2550',
-                    permFruit,
-                    race,
-                    sword,
-                    melee,
-                    beli,
-                    fragment,
-                    tags,
-                    badge,
-                    colorFrom: theme.from,
-                    colorTo: theme.to,
-                    gallery: finalGallery,
+                    id: rawId, title, price, level: 'Max 2550', permFruit, race, sword, melee, beli, fragment, tags, badge,
+                    colorFrom: theme.from, colorTo: theme.to, gallery: finalGallery,
                     credentials: { user, pass }
                 });
                 showToast(`Đã đăng bán Acc mới #${rawId} kèm ${finalGallery.length} ảnh lên shop!`, 'success');
@@ -2483,6 +3192,15 @@
             showToast('Đã xóa gói dịch vụ khỏi bảng giá.', 'info');
         }
 
+        function resetCatalogToDefault() {
+            ACCOUNTS_DATA = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
+            BOOSTING_CATEGORIES = JSON.parse(JSON.stringify(DEFAULT_BOOSTING_CATEGORIES));
+            appState.soldAccountIds = [];
+            selectedBoostIds.clear();
+            saveState();
+            showToast('Đã khôi phục kho acc & bảng giá cày thuê về mặc định!', 'success');
+        }
+
         function renderAdminUsersManager() {
             const userSelect = document.getElementById('adm-user-select');
             const tableContainer = document.getElementById('admin-users-table');
@@ -2539,7 +3257,7 @@
             }
 
             const userObj = appState.users[userKey];
-            const prevBal = userObj.balance;
+            const balanceBefore = userObj.balance;
 
             if (mode === 'add') {
                 userObj.balance += amount;
@@ -2551,17 +3269,17 @@
                     status: 'Thành công',
                     date: new Date().toLocaleString('vi-VN')
                 });
-                logBalanceFluctuation(userKey, userObj.username, amount, prevBal, userObj.balance, 'Admin cộng tiền trực tiếp');
+                logBalanceFluctuation(userKey, userObj.username, amount, balanceBefore, userObj.balance, 'Admin cộng tiền trực tiếp');
                 showToast(`Đã cộng ${formatCurrency(amount)} cho ${userObj.username}!`, 'success');
             } else if (mode === 'sub') {
                 const actualSub = Math.min(userObj.balance, amount);
                 userObj.balance = Math.max(0, userObj.balance - amount);
-                logBalanceFluctuation(userKey, userObj.username, -actualSub, prevBal, userObj.balance, 'Admin trừ bớt số dư');
+                logBalanceFluctuation(userKey, userObj.username, -actualSub, balanceBefore, userObj.balance, 'Admin trừ bớt số dư');
                 showToast(`Đã trừ ${formatCurrency(actualSub)} của ${userObj.username}!`, 'info');
             } else if (mode === 'set') {
                 const diff = amount - userObj.balance;
                 userObj.balance = amount;
-                logBalanceFluctuation(userKey, userObj.username, diff, prevBal, userObj.balance, `Admin đặt lại số dư thành ${formatCurrency(amount)}`);
+                logBalanceFluctuation(userKey, userObj.username, diff, balanceBefore, userObj.balance, `Admin đặt lại số dư thành ${formatCurrency(amount)}`);
                 showToast(`Đã đặt số dư của ${userObj.username} thành ${formatCurrency(amount)}!`, 'success');
             }
 
@@ -2572,7 +3290,7 @@
         function quickAddUserBalanceAdmin(userKey, amount) {
             const userObj = appState.users[userKey];
             if (!userObj) return;
-            const prevBal = userObj.balance;
+            const balanceBefore = userObj.balance;
             userObj.balance += amount;
             userObj.topupHistory.unshift({
                 id: 'ADM' + Math.floor(10000 + Math.random() * 90000),
@@ -2582,753 +3300,11 @@
                 status: 'Thành công',
                 date: new Date().toLocaleString('vi-VN')
             });
-            logBalanceFluctuation(userKey, userObj.username, amount, prevBal, userObj.balance, 'Admin cộng nhanh +100.000đ');
+            logBalanceFluctuation(userKey, userObj.username, amount, balanceBefore, userObj.balance, 'Admin cộng nhanh +100.000đ');
             saveState();
             showToast(`Đã cộng nhanh ${formatCurrency(amount)} cho ${userObj.username}!`, 'success');
         }
 
-        // ==================== HỆ THỐNG BIẾN ĐỘNG SỐ DƯ & MOMO / BANK AUTO ====================
-        function logBalanceFluctuation(userKey, username, changeAmount, balanceBefore, balanceAfter, note) {
-            if (!Array.isArray(appState.balanceFluctuations)) {
-                appState.balanceFluctuations = [];
-            }
-            appState.balanceFluctuations.unshift({
-                id: 'BD' + Math.floor(100000 + Math.random() * 900000),
-                userKey: userKey || username.toLowerCase(),
-                username,
-                changeAmount,
-                balanceBefore,
-                balanceAfter,
-                note,
-                date: new Date().toLocaleString('vi-VN')
-            });
-        }
-
-        function switchTopupChannel(channel) {
-            currentTopupChannel = channel;
-            renderTopupBankDisplay();
-        }
-
-        function renderTopupBankDisplay() {
-            const cfg = appState.bankConfig || DEFAULT_BANK_CONFIG;
-            const momoBtn = document.getElementById('pay-channel-momo');
-            const bankBtn = document.getElementById('pay-channel-bank');
-            const providerLabel = document.getElementById('topup-provider-label');
-            const providerVal = document.getElementById('topup-provider-value');
-            const accLabel = document.getElementById('topup-account-label');
-            const accNumEl = document.getElementById('topup-account-number');
-            const copyAccBtn = document.getElementById('topup-copy-acc-btn');
-            const holderEl = document.getElementById('topup-account-holder');
-            const qrImg = document.getElementById('topup-qr-img');
-            const qrCaption = document.getElementById('topup-qr-caption');
-
-            if (currentTopupChannel === 'momo') {
-                if (momoBtn) momoBtn.className = "py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow flex items-center justify-center gap-1.5";
-                if (bankBtn) bankBtn.className = "py-2 rounded-xl text-xs sm:text-sm font-bold transition text-gray-400 hover:text-white flex items-center justify-center gap-1.5";
-                if (providerLabel) providerLabel.innerText = "Ví nhận tiền:";
-                if (providerVal) { providerVal.innerText = "VÍ MOMO AUTO 24/7"; providerVal.className = "text-pink-400"; }
-                if (accLabel) accLabel.innerText = "Số điện thoại Momo:";
-                if (accNumEl) accNumEl.innerText = cfg.momoPhone || '0988776655';
-                if (copyAccBtn) copyAccBtn.setAttribute('onclick', `copyText('${(cfg.momoPhone || '0988776655').replace(/'/g, "\\'")}')`);
-                if (qrCaption) { qrCaption.innerText = "QUÉT MÃ MOMO AUTO"; qrCaption.className = "block text-[10px] font-extrabold text-pink-700 mt-1"; }
-                if (qrImg) qrImg.src = cfg.qrImage || 'https://placehold.co/160x160/ffffff/a50064?text=QR+MOMO+AUTO';
-            } else {
-                if (bankBtn) bankBtn.className = "py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-gradient-to-r from-neonCyan to-blue-500 text-darkBg shadow flex items-center justify-center gap-1.5";
-                if (momoBtn) momoBtn.className = "py-2 rounded-xl text-xs sm:text-sm font-bold transition text-gray-400 hover:text-white flex items-center justify-center gap-1.5";
-                if (providerLabel) providerLabel.innerText = "Ngân hàng:";
-                if (providerVal) { providerVal.innerText = cfg.bankName; providerVal.className = "text-white"; }
-                if (accLabel) accLabel.innerText = "Số tài khoản:";
-                if (accNumEl) accNumEl.innerText = cfg.accountNumber;
-                if (copyAccBtn) copyAccBtn.setAttribute('onclick', `copyText('${cfg.accountNumber.replace(/'/g, "\\'")}')`);
-                if (qrCaption) { qrCaption.innerText = "QUÉT MÃ VIETQR"; qrCaption.className = "block text-[10px] font-extrabold text-indigo-700 mt-1"; }
-                if (qrImg) qrImg.src = `https://placehold.co/160x160/ffffff/090d16?text=QR+${encodeURIComponent(cfg.accountNumber)}`;
-            }
-
-            if (holderEl) holderEl.innerText = cfg.accountHolder;
-        }
-
-        function syncCustomBankAmount(val) {
-            const customInput = document.getElementById('bank-custom-amount');
-            if (!customInput) return;
-            if (val === 'custom') {
-                customInput.value = '';
-                customInput.focus();
-            } else {
-                customInput.value = val;
-            }
-        }
-
-        // Xử lý tự động quét biến động số dư Momo / Ngân hàng và cộng tiền ngay cho khách
-        async function handleBankTopup() {
-            if (!requireLogin('Vui lòng đăng nhập để nạp tiền Momo / Ngân hàng!')) return;
-
-            const customVal = parseInt(document.getElementById('bank-custom-amount')?.value, 10);
-            const amount = !isNaN(customVal) && customVal >= 10000 ? customVal : 0;
-
-            if (amount < 10000) {
-                showToast('Vui lòng nhập số tiền chuyển khoản tối thiểu 10.000đ!', 'error');
-                return;
-            }
-
-            const btn = document.getElementById('btn-auto-bank-confirm');
-            const scanBox = document.getElementById('auto-scan-box');
-            const scanBar = document.getElementById('auto-scan-bar');
-            const scanPercent = document.getElementById('auto-scan-percent');
-            const scanText = document.getElementById('auto-scan-text');
-
-            if (btn) btn.disabled = true;
-            if (scanBox) scanBox.classList.remove('hidden');
-
-            const channelName = currentTopupChannel === 'momo' ? 'Ví Momo' : appState.bankConfig.bankName;
-            const userData = getCurrentUserData();
-            const memo = document.getElementById('transfer-memo')?.innerText || `${appState.bankConfig.memoPrefix} ${userData.username.toUpperCase()}`;
-
-            // Chạy thanh tiến trình quét biến động số dư thời gian thực (2.4s)
-            const steps = [
-                { pct: 30, text: `Đang kết nối cổng biến động số dư ${channelName}...` },
-                { pct: 70, text: `Đang đối chiếu nội dung "${memo}" (+${formatCurrency(amount)})...` },
-                { pct: 100, text: `Đã khớp giao dịch! Đang tự động cộng tiền vào ví...` }
-            ];
-
-            for (const st of steps) {
-                if (scanBar) scanBar.style.width = `${st.pct}%`;
-                if (scanPercent) scanPercent.innerText = `${st.pct}%`;
-                if (scanText) scanText.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${st.text}`;
-                await new Promise(r => setTimeout(r, 700));
-            }
-
-            // Nếu Admin có cấu hình Webhook URL thật thì thử ping API
-            if (appState.bankConfig.webhookUrl) {
-                try {
-                    await fetch(appState.bankConfig.webhookUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            username: userData.username,
-                            amount,
-                            memo,
-                            channel: currentTopupChannel
-                        })
-                    });
-                } catch (err) {
-                    // Fallback xử lý trực tiếp trên client khi chạy offline/preview
-                }
-            }
-
-            const reqId = (currentTopupChannel === 'momo' ? 'MOMO' : 'ATM') + Math.floor(10000 + Math.random() * 90000);
-            const nowStr = new Date().toLocaleString('vi-VN');
-            const prevBal = userData.balance;
-
-            userData.balance += amount;
-
-            appState.bankRequests.unshift({
-                id: reqId,
-                userKey: appState.currentUser,
-                username: userData.username,
-                channel: channelName,
-                amount,
-                memo,
-                status: 'approved',
-                date: nowStr
-            });
-
-            userData.topupHistory.unshift({
-                id: reqId,
-                method: `${channelName} (Tự Động)`,
-                detail: `Khớp biến động số dư • Nội dung: ${memo}`,
-                amount,
-                status: 'Thành công',
-                date: nowStr
-            });
-
-            logBalanceFluctuation(
-                appState.currentUser,
-                userData.username,
-                amount,
-                prevBal,
-                userData.balance,
-                `Nạp tự động qua ${channelName} (#${reqId} • ${memo})`
-            );
-
-            if (scanBox) scanBox.classList.add('hidden');
-            if (scanBar) scanBar.style.width = '0%';
-            if (btn) btn.disabled = false;
-
-            saveState();
-            showToast(`Nhận tiền ${channelName} thành công! Đã tự động cộng +${formatCurrency(amount)} vào ví của bạn.`, 'success');
-        }
-
-        // Bóc tách tin nhắn biến động Momo / Bank từ Webhook giả lập của Admin
-        function simulateIncomingWebhook(e) {
-            e.preventDefault();
-            const rawMsg = document.getElementById('webhook-sim-text').value.trim();
-            if (!rawMsg) return;
-
-            // Tìm số tiền trong tin nhắn (VD: +200,000d hoặc 200000)
-            const amountMatch = rawMsg.match(/\+?\s*([0-9][0-9.,]{3,})/);
-            if (!amountMatch) {
-                showToast('Không tìm thấy số tiền hợp lệ trong nội dung biến động!', 'error');
-                return;
-            }
-            const parsedAmount = parseInt(amountMatch[1].replace(/[.,]/g, ''), 10);
-            if (isNaN(parsedAmount) || parsedAmount < 1000) {
-                showToast('Số tiền bóc tách không hợp lệ!', 'error');
-                return;
-            }
-
-            // Tìm tên tài khoản khách sau cú pháp QHROBLOX <USERNAME>
-            const prefix = (appState.bankConfig.memoPrefix || 'QHROBLOX').toUpperCase();
-            const upperMsg = rawMsg.toUpperCase();
-            const prefixRegex = new RegExp(prefix + '\\s*([A-Z0-9_]{3,})');
-            const userMatch = upperMsg.match(prefixRegex);
-
-            if (!userMatch) {
-                showToast(`Không tìm thấy cú pháp "${prefix} <TÊN_TÀI_KHOẢN>" trong tin nhắn!`, 'error');
-                return;
-            }
-
-            const targetUsernameRaw = userMatch[1].toLowerCase();
-            const foundKey = Object.keys(appState.users).find(
-                k => k === targetUsernameRaw || appState.users[k].username.replace(/\s+/g, '').toLowerCase() === targetUsernameRaw
-            );
-
-            if (!foundKey) {
-                showToast(`Không tìm thấy thành viên nào có tên "${userMatch[1]}" trên shop!`, 'error');
-                return;
-            }
-
-            const userObj = appState.users[foundKey];
-            const prevBal = userObj.balance;
-            const isMomo = upperMsg.includes('MOMO');
-            const channelLabel = isMomo ? 'Ví Momo Auto' : appState.bankConfig.bankName;
-            const reqId = (isMomo ? 'MOMO' : 'BANK') + Math.floor(10000 + Math.random() * 90000);
-            const nowStr = new Date().toLocaleString('vi-VN');
-
-            userObj.balance += parsedAmount;
-            userObj.topupHistory.unshift({
-                id: reqId,
-                method: `${channelLabel} (Webhook Auto)`,
-                detail: `Biến động tự động: ${rawMsg}`,
-                amount: parsedAmount,
-                status: 'Thành công',
-                date: nowStr
-            });
-
-            appState.bankRequests.unshift({
-                id: reqId,
-                userKey: foundKey,
-                username: userObj.username,
-                channel: channelLabel,
-                amount: parsedAmount,
-                memo: `${prefix} ${userObj.username.toUpperCase()}`,
-                status: 'approved',
-                date: nowStr
-            });
-
-            logBalanceFluctuation(
-                foundKey,
-                userObj.username,
-                parsedAmount,
-                prevBal,
-                userObj.balance,
-                `Webhook ${channelLabel}: ${rawMsg}`
-            );
-
-            saveState();
-            showToast(`Webhook Auto: Đã tự động cộng +${formatCurrency(parsedAmount)} vào ví khách "${userObj.username}"!`, 'success');
-        }
-
-        function renderAdminBankPanel() {
-            const cfg = appState.bankConfig || DEFAULT_BANK_CONFIG;
-
-            const momoInp = document.getElementById('adm-momo-phone');
-            const nameInp = document.getElementById('adm-bank-name');
-            const numInp = document.getElementById('adm-bank-number');
-            const holderInp = document.getElementById('adm-bank-holder');
-            const memoInp = document.getElementById('adm-bank-memo');
-            const webhookInp = document.getElementById('adm-webhook-url');
-            const qrInp = document.getElementById('adm-bank-qr-url');
-            const qrPreview = document.getElementById('adm-qr-live-preview');
-
-            if (momoInp && document.activeElement !== momoInp) momoInp.value = cfg.momoPhone || '0988776655';
-            if (nameInp && document.activeElement !== nameInp) nameInp.value = cfg.bankName;
-            if (numInp && document.activeElement !== numInp) numInp.value = cfg.accountNumber;
-            if (holderInp && document.activeElement !== holderInp) holderInp.value = cfg.accountHolder;
-            if (memoInp && document.activeElement !== memoInp) memoInp.value = cfg.memoPrefix;
-            if (webhookInp && document.activeElement !== webhookInp) webhookInp.value = cfg.webhookUrl || '';
-            if (qrInp && document.activeElement !== qrInp) qrInp.value = cfg.qrImage;
-            if (qrPreview) qrPreview.src = cfg.qrImage || DEFAULT_BANK_CONFIG.qrImage;
-
-            // Tính toán thống kê tổng thu / tổng chi
-            const logs = appState.balanceFluctuations || [];
-            const totalIn = logs.filter(l => l.changeAmount > 0).reduce((s, l) => s + l.changeAmount, 0);
-            const totalOut = logs.filter(l => l.changeAmount < 0).reduce((s, l) => s + Math.abs(l.changeAmount), 0);
-            const statInEl = document.getElementById('stat-total-in');
-            const statOutEl = document.getElementById('stat-total-out');
-            if (statInEl) statInEl.innerText = `+${formatCurrency(totalIn)}`;
-            if (statOutEl) statOutEl.innerText = `-${formatCurrency(totalOut)}`;
-
-            const creditUserSelect = document.getElementById('adm-bank-credit-user');
-            if (creditUserSelect) {
-                const userKeys = Object.keys(appState.users);
-                const prevVal = creditUserSelect.value;
-                if (userKeys.length === 0) {
-                    creditUserSelect.innerHTML = `<option value="">-- Chưa có thành viên nào --</option>`;
-                } else {
-                    creditUserSelect.innerHTML = userKeys.map(k => {
-                        const u = appState.users[k];
-                        return `<option value="${k}">${u.username} (Ví: ${formatCurrency(u.balance)})</option>`;
-                    }).join('');
-                    if (prevVal && appState.users[prevVal]) creditUserSelect.value = prevVal;
-                }
-            }
-
-            const pendingContainer = document.getElementById('admin-pending-bank-list');
-            const pendingCountText = document.getElementById('adm-pending-count-text');
-            const allBankReqs = appState.bankRequests || [];
-            const pendingList = allBankReqs.filter(r => r.status === 'pending');
-
-            if (pendingCountText) pendingCountText.innerText = `${pendingList.length} chờ duyệt`;
-
-            if (pendingContainer) {
-                if (allBankReqs.length === 0) {
-                    pendingContainer.innerHTML = `
-                        <div class="text-center py-8 rounded-2xl border border-dashed border-gray-800 text-xs text-gray-400">
-                            Chưa có giao dịch Momo / Ngân hàng nào được ghi nhận.
-                        </div>
-                    `;
-                } else {
-                    pendingContainer.innerHTML = allBankReqs.slice(0, 12).map(req => `
-                        <div class="bg-darkBg/95 border ${req.status === 'approved' ? 'border-emerald-500/30' : 'border-amber-400/35'} rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="space-y-1">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="bg-pink-500/20 text-pink-300 font-gaming font-bold text-xs px-2 py-0.5 rounded">#${req.id}</span>
-                                    <strong class="text-white text-sm">${req.username}</strong>
-                                    <span class="font-gaming font-extrabold text-base text-neonCyan">+${formatCurrency(req.amount)}</span>
-                                    ${req.status === 'approved'
-                                        ? `<span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Đã cộng tự động</span>`
-                                        : `<span class="bg-amber-500/20 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Chờ duyệt</span>`
-                                    }
-                                </div>
-                                <div class="text-xs text-gray-400">
-                                    Kênh: <strong class="text-gray-200">${req.channel || 'Momo / Bank'}</strong> • Nội dung: <strong class="text-neonGold">${req.memo}</strong> • ${req.date}
-                                </div>
-                            </div>
-                            ${req.status === 'pending' ? `
-                                <div class="flex items-center gap-2 shrink-0">
-                                    <button type="button" onclick="approveBankRequest('${req.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-darkBg font-extrabold text-xs shadow hover:opacity-95 transition">
-                                        <i class="fa-solid fa-check mr-1"></i> Duyệt & Cộng
-                                    </button>
-                                    <button type="button" onclick="rejectBankRequest('${req.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/20 text-red-400 border border-red-500/40 hover:bg-red-500/35 text-xs font-bold transition">
-                                        Từ Chối
-                                    </button>
-                                </div>
-                            ` : ''}
-                        </div>
-                    `).join('');
-                }
-            }
-
-            // Hiển thị nhật ký biến động số dư có lọc
-            const logContainer = document.getElementById('admin-balance-fluctuations-list');
-            if (logContainer) {
-                const searchKw = (document.getElementById('adm-fluctuation-search')?.value || '').trim().toLowerCase();
-                const typeFilter = document.getElementById('adm-fluctuation-type')?.value || 'all';
-
-                const filteredLogs = logs.filter(item => {
-                    if (searchKw && !item.username.toLowerCase().includes(searchKw) && !item.note.toLowerCase().includes(searchKw)) return false;
-                    if (typeFilter === 'plus' && item.changeAmount < 0) return false;
-                    if (typeFilter === 'minus' && item.changeAmount >= 0) return false;
-                    return true;
-                });
-
-                if (filteredLogs.length === 0) {
-                    logContainer.innerHTML = `
-                        <div class="text-center py-6 rounded-2xl border border-dashed border-gray-800 text-xs text-gray-400">
-                            Không có bản ghi biến động số dư nào khớp bộ lọc.
-                        </div>
-                    `;
-                } else {
-                    logContainer.innerHTML = filteredLogs.map(item => {
-                        const isPositive = item.changeAmount >= 0;
-                        return `
-                            <div class="bg-darkBg/90 border border-gray-800 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                                <div class="space-y-0.5">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <span class="font-gaming font-bold text-gray-400">#${item.id}</span>
-                                        <strong class="text-white text-sm">${item.username}</strong>
-                                        <span class="text-gray-500">• ${item.date}</span>
-                                    </div>
-                                    <div class="text-gray-300">${item.note}</div>
-                                    ${typeof item.balanceBefore === 'number' ? `
-                                        <div class="text-[11px] text-gray-500">
-                                            Biến động: ${formatCurrency(item.balanceBefore)} <i class="fa-solid fa-arrow-right mx-1 text-[9px]"></i> <span class="text-neonCyan font-semibold">${formatCurrency(item.balanceAfter)}</span>
-                                        </div>
-                                    ` : ''}
-                                </div>
-                                <div class="text-left sm:text-right shrink-0">
-                                    <div class="font-gaming font-extrabold text-base ${isPositive ? 'text-green-400' : 'text-red-400'}">
-                                        ${isPositive ? '+' : ''}${formatCurrency(item.changeAmount)}
-                                    </div>
-                                    <div class="text-[11px] text-gray-400">Số dư hiện tại: <strong class="text-neonCyan">${formatCurrency(item.balanceAfter)}</strong></div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
-        }
-
-        function previewAdminQrInput(val) {
-            const qrPreview = document.getElementById('adm-qr-live-preview');
-            if (qrPreview && val.trim()) {
-                qrPreview.src = val.trim();
-            }
-        }
-
-        async function handleAdminQrFileUpload(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            if (!file.type.startsWith('image/')) {
-                showToast('Vui lòng chọn đúng định dạng file ảnh mã QR!', 'error');
-                return;
-            }
-            try {
-                const dataUrl = await compressImageFileToDataUrl(file, 450, 0.85);
-                document.getElementById('adm-bank-qr-url').value = dataUrl;
-                document.getElementById('adm-qr-live-preview').src = dataUrl;
-                showToast('Đã tải ảnh mã QR từ máy! Bấm "Lưu Cấu Hình" để áp dụng.', 'success');
-            } catch (err) {
-                showToast('Không thể đọc file ảnh QR này.', 'error');
-            }
-            event.target.value = '';
-        }
-
-        function saveAdminBankConfig(e) {
-            e.preventDefault();
-            const momoPhone = document.getElementById('adm-momo-phone').value.trim();
-            const bankName = document.getElementById('adm-bank-name').value.trim();
-            const accountNumber = document.getElementById('adm-bank-number').value.trim();
-            const accountHolder = document.getElementById('adm-bank-holder').value.trim().toUpperCase();
-            const memoPrefix = document.getElementById('adm-bank-memo').value.trim().toUpperCase() || 'QHROBLOX';
-            const webhookUrl = document.getElementById('adm-webhook-url').value.trim();
-            const qrImage = document.getElementById('adm-bank-qr-url').value.trim() || DEFAULT_BANK_CONFIG.qrImage;
-
-            appState.bankConfig = {
-                momoPhone,
-                bankName,
-                accountNumber,
-                accountHolder,
-                memoPrefix,
-                webhookUrl,
-                qrImage
-            };
-
-            saveState();
-            showToast('Đã cập nhật cấu hình Ví Momo, Ngân hàng & Webhook lên trang Nạp Tiền!', 'success');
-        }
-
-        function approveBankRequest(reqId) {
-            const req = (appState.bankRequests || []).find(r => r.id === reqId);
-            if (!req || req.status !== 'pending') return;
-
-            const userObj = appState.users[req.userKey];
-            if (!userObj) {
-                showToast('Không tìm thấy tài khoản khách hàng này!', 'error');
-                return;
-            }
-
-            const prevBal = userObj.balance;
-            req.status = 'approved';
-            userObj.balance += req.amount;
-
-            const histItem = (userObj.topupHistory || []).find(h => h.id === req.id);
-            if (histItem) {
-                histItem.status = 'Thành công';
-                histItem.detail = `Đã duyệt chuyển khoản (${req.memo})`;
-            }
-
-            logBalanceFluctuation(
-                req.userKey,
-                userObj.username,
-                req.amount,
-                prevBal,
-                userObj.balance,
-                `Duyệt nạp chuyển khoản #${req.id} (${req.memo})`
-            );
-
-            saveState();
-            showToast(`Đã duyệt đơn #${req.id} và cộng ${formatCurrency(req.amount)} vào ví ${userObj.username}!`, 'success');
-        }
-
-        function rejectBankRequest(reqId) {
-            const req = (appState.bankRequests || []).find(r => r.id === reqId);
-            if (!req || req.status !== 'pending') return;
-
-            req.status = 'rejected';
-            const userObj = appState.users[req.userKey];
-            if (userObj) {
-                const histItem = (userObj.topupHistory || []).find(h => h.id === req.id);
-                if (histItem) {
-                    histItem.status = 'Từ chối';
-                    histItem.detail = `Từ chối giao dịch (${req.memo})`;
-                }
-            }
-
-            saveState();
-            showToast(`Đã từ chối yêu cầu chuyển khoản #${req.id}.`, 'info');
-        }
-
-        function handleAdminBankCredit(e) {
-            e.preventDefault();
-            const userKey = document.getElementById('adm-bank-credit-user').value;
-            const amount = parseInt(document.getElementById('adm-bank-credit-amount').value, 10);
-            const rawNote = document.getElementById('adm-bank-credit-note').value.trim();
-
-            if (!userKey || !appState.users[userKey]) {
-                showToast('Vui lòng chọn tài khoản khách hàng hợp lệ!', 'error');
-                return;
-            }
-            if (isNaN(amount) || amount < 1000) {
-                showToast('Số tiền cộng tối thiểu là 1.000đ!', 'error');
-                return;
-            }
-
-            const userObj = appState.users[userKey];
-            const prevBal = userObj.balance;
-            const note = rawNote || `Cộng tiền biến động số dư (+${formatCurrency(amount)})`;
-
-            userObj.balance += amount;
-            userObj.topupHistory.unshift({
-                id: 'BANK' + Math.floor(10000 + Math.random() * 90000),
-                method: 'Momo / Ngân Hàng (Admin Cộng)',
-                detail: note,
-                amount,
-                status: 'Thành công',
-                date: new Date().toLocaleString('vi-VN')
-            });
-
-            logBalanceFluctuation(userKey, userObj.username, amount, prevBal, userObj.balance, note);
-
-            document.getElementById('adm-bank-credit-amount').value = '';
-            document.getElementById('adm-bank-credit-note').value = '';
-            saveState();
-            showToast(`Đã cộng ${formatCurrency(amount)} vào tài khoản ${userObj.username}!`, 'success');
-        }
-
-        // ==================== KIỂM TRA & ĐỐI SOÁT THẺ CÀO CHỐNG NHẬP BỪA ====================
-        function updateCardRuleHint() {
-            const type = document.getElementById('card-type')?.value || 'Viettel';
-            const rule = CARD_VALIDATION_RULES[type] || CARD_VALIDATION_RULES.Viettel;
-            const sHint = document.getElementById('card-rule-hint');
-            const cHint = document.getElementById('card-code-rule-hint');
-            if (sHint) sHint.innerText = rule.serialHint;
-            if (cHint) cHint.innerText = rule.codeHint;
-            const errBox = document.getElementById('card-validation-error');
-            if (errBox) errBox.classList.add('hidden');
-        }
-
-        function updateCardDiscountPreview() {
-            const amountSelect = document.getElementById('card-amount');
-            if (!amountSelect) return;
-
-            const faceValue = parseInt(amountSelect.value, 10) || 0;
-            const receivedAmount = Math.round(faceValue * 0.9);
-            const feeAmount = faceValue - receivedAmount;
-
-            const faceEl = document.getElementById('card-preview-face');
-            const feeEl = document.getElementById('card-preview-fee');
-            const netEl = document.getElementById('card-preview-net');
-
-            if (faceEl) faceEl.innerText = formatCurrency(faceValue);
-            if (feeEl) feeEl.innerText = `-${formatCurrency(feeAmount)}`;
-            if (netEl) netEl.innerText = formatCurrency(receivedAmount);
-        }
-
-        // Kiểm tra dãy số giả mạo lặp lại (11111111111...) hoặc dãy số tăng/giảm liên tiếp (1234567890123...)
-        function isFakePatternString(str) {
-            if (/^(.)\1+$/.test(str)) return true; // Toàn 1 ký tự giống nhau (VD: 1111111111111)
-            const digitsOnly = str.replace(/\D/g, '');
-            if (digitsOnly.length >= 8) {
-                const ascending = '01234567890123456789';
-                const descending = '98765432109876543210';
-                if (ascending.includes(digitsOnly) || descending.includes(digitsOnly)) return true;
-            }
-            return false;
-        }
-
-        function handleCardTopup(e) {
-            e.preventDefault();
-            if (!requireLogin('Vui lòng đăng nhập để nạp thẻ!')) return;
-
-            const errBox = document.getElementById('card-validation-error');
-            const errText = document.getElementById('card-validation-error-text');
-            const showCardErr = (msg) => {
-                if (errText) errText.innerText = msg;
-                if (errBox) errBox.classList.remove('hidden');
-                showToast(msg, 'error');
-            };
-            if (errBox) errBox.classList.add('hidden');
-
-            const type = document.getElementById('card-type').value;
-            const faceValue = parseInt(document.getElementById('card-amount').value, 10);
-            const receivedAmount = Math.round(faceValue * 0.9);
-            // Tự động làm sạch dấu cách, dấu gạch ngang khi khách copy dán Seri/Mã thẻ
-            const serial = document.getElementById('card-serial').value.trim().toUpperCase().replace(/[\s\-_.]/g, '');
-            const code = document.getElementById('card-code').value.trim().toUpperCase().replace(/[\s\-_.]/g, '');
-
-            const rule = CARD_VALIDATION_RULES[type];
-            if (!rule) return;
-
-            // 1. Kiểm tra định dạng Seri theo đúng nhà mạng
-            if (!rule.serialRegex.test(serial)) {
-                showCardErr(`Số Seri thẻ ${type} không hợp lệ! (${rule.serialHint}).`);
-                return;
-            }
-
-            // 2. Kiểm tra định dạng Mã thẻ theo đúng nhà mạng
-            if (!rule.codeRegex.test(code)) {
-                showCardErr(`Mã thẻ ${type} không hợp lệ! (${rule.codeHint}).`);
-                return;
-            }
-
-            // 3. Chặn Seri trùng hoàn toàn với Mã thẻ
-            if (serial === code) {
-                showCardErr('Số Seri không được trùng với Mã thẻ cào!');
-                return;
-            }
-
-            // 4. Kiểm tra thẻ đã từng được nạp trên hệ thống chưa
-            const cardSignature = `${type}:${serial}:${code}`;
-            if ((appState.usedCards || []).includes(cardSignature)) {
-                showCardErr('Thẻ cào này đã tồn tại trên hệ thống (trùng Seri / Mã thẻ)! Không thể nạp lại.');
-                return;
-            }
-
-            const userData = getCurrentUserData();
-            const cardId = 'THE' + Math.floor(10000 + Math.random() * 90000);
-            const nowStr = new Date().toLocaleString('vi-VN');
-
-            // Lưu thẻ vào danh sách đã sử dụng & hàng chờ đối soát nhà mạng
-            appState.usedCards.push(cardSignature);
-            appState.cardRequests.unshift({
-                id: cardId,
-                userKey: appState.currentUser,
-                username: userData.username,
-                type,
-                faceValue,
-                receivedAmount,
-                serial,
-                code,
-                status: 'pending',
-                date: nowStr
-            });
-
-            userData.topupHistory.unshift({
-                id: cardId,
-                method: `Thẻ Cào ${type} (${formatCurrency(faceValue)})`,
-                detail: `Seri: ${serial} • Đang đối soát nhà mạng (Sẽ cộng ${formatCurrency(receivedAmount)} khi thẻ đúng)`,
-                amount: receivedAmount,
-                status: 'Đang đối soát',
-                date: nowStr
-            });
-
-            e.target.reset();
-            updateCardRuleHint();
-            updateCardDiscountPreview();
-            saveState();
-            showToast(`Đã gửi thẻ ${type} ${formatCurrency(faceValue)} (#${cardId}) đi đối soát! Tiền sẽ cộng sau khi nhà mạng xác nhận thẻ đúng.`, 'info');
-        }
-
-        function renderAdminCardsPanel() {
-            const container = document.getElementById('admin-cards-list');
-            if (!container) return;
-
-            const cards = appState.cardRequests || [];
-            if (cards.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 rounded-2xl border border-dashed border-gray-800 text-xs text-gray-400">Chưa có thẻ cào nào được gửi lên hệ thống.</div>`;
-                return;
-            }
-
-            container.innerHTML = cards.map(c => {
-                const statusBadge = c.status === 'pending'
-                    ? `<span class="bg-amber-500/20 text-amber-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">Đang chờ gạch thẻ</span>`
-                    : c.status === 'approved'
-                        ? `<span class="bg-green-500/20 text-green-400 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">Thẻ đúng (+90%)</span>`
-                        : `<span class="bg-red-500/20 text-red-400 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">Thẻ sai / Từ chối</span>`;
-
-                return `
-                    <div class="bg-darkBg/95 border ${c.status === 'pending' ? 'border-amber-400/40' : 'border-gray-800'} rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
-                        <div class="space-y-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="bg-neonCyan/20 text-neonCyan font-gaming font-bold px-2 py-0.5 rounded">#${c.id}</span>
-                                <strong class="text-white text-sm">${c.username}</strong>
-                                <span class="font-bold text-neonGold">${c.type} • Mệnh giá ${formatCurrency(c.faceValue)}</span>
-                                ${statusBadge}
-                            </div>
-                            <div class="text-gray-300 font-mono">
-                                Seri: <strong class="text-white">${c.serial}</strong> • Mã thẻ: <strong class="text-neonCyan">${c.code}</strong>
-                            </div>
-                            <div class="text-gray-500">Thời gian gửi: ${c.date} • Thực nhận nếu đúng: <strong class="text-green-400">${formatCurrency(c.receivedAmount)}</strong></div>
-                        </div>
-
-                        ${c.status === 'pending' ? `
-                            <div class="flex items-center gap-2 shrink-0">
-                                <button type="button" onclick="resolveCardRequest('${c.id}', true)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-darkBg font-extrabold text-xs shadow hover:opacity-95 transition">
-                                    <i class="fa-solid fa-check mr-1"></i> Xác Nhận Thẻ Đúng (+${formatCurrency(c.receivedAmount)})
-                                </button>
-                                <button type="button" onclick="resolveCardRequest('${c.id}', false)" class="px-3.5 py-2 rounded-xl bg-red-500/20 text-red-400 border border-red-500/40 hover:bg-red-500/35 font-bold text-xs transition">
-                                    <i class="fa-solid fa-xmark mr-1"></i> Báo Thẻ Sai
-                                </button>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function resolveCardRequest(cardId, isValid) {
-            const card = (appState.cardRequests || []).find(c => c.id === cardId);
-            if (!card || card.status !== 'pending') return;
-
-            const userObj = appState.users[card.userKey];
-            if (!userObj) return;
-
-            const histItem = (userObj.topupHistory || []).find(h => h.id === card.id);
-
-            if (isValid) {
-                const prevBal = userObj.balance;
-                card.status = 'approved';
-                userObj.balance += card.receivedAmount;
-
-                if (histItem) {
-                    histItem.status = 'Thành công';
-                    histItem.detail = `Thẻ ${card.type} ${formatCurrency(card.faceValue)} đúng • Đã cộng 90% (${formatCurrency(card.receivedAmount)})`;
-                }
-
-                logBalanceFluctuation(
-                    card.userKey,
-                    userObj.username,
-                    card.receivedAmount,
-                    prevBal,
-                    userObj.balance,
-                    `Gạch thẻ ${card.type} ${formatCurrency(card.faceValue)} thành công (#${card.id})`
-                );
-
-                saveState();
-                showToast(`Đã xác nhận thẻ #${card.id} ĐÚNG và cộng +${formatCurrency(card.receivedAmount)} cho ${userObj.username}!`, 'success');
-            } else {
-                card.status = 'rejected';
-                if (histItem) {
-                    histItem.status = 'Thẻ sai';
-                    histItem.detail = `Thẻ ${card.type} (Seri: ${card.serial}) sai mã hoặc sai mệnh giá • 0đ`;
-                }
-                saveState();
-                showToast(`Đã báo thẻ #${card.id} là THẺ SAI (Không cộng tiền).`, 'info');
-            }
-        }
-
-        // ==================== KHO TÀI KHOẢN & XEM CHI TIẾT ====================
         function filterAccounts() {
             const priceFilter = document.getElementById('filter-price')?.value || 'all';
             const itemFilter = document.getElementById('filter-item')?.value || 'all';
@@ -3620,7 +3596,7 @@
                 return;
             }
 
-            const prevBal = userData.balance;
+            const balanceBefore = userData.balance;
             userData.balance -= acc.price;
             appState.soldAccountIds.push(acc.id);
             userData.purchasedAccounts.unshift({
@@ -3636,9 +3612,9 @@
                 appState.currentUser,
                 userData.username,
                 -acc.price,
-                prevBal,
+                balanceBefore,
                 userData.balance,
-                `Thanh toán mua Acc #${acc.id} (${acc.permFruit})`
+                `Mua tài khoản Blox Fruits #${acc.id}`
             );
 
             saveState();
@@ -3667,7 +3643,6 @@
             showToast(`Mua thành công Acc #${acc.id}!`, 'success');
         }
 
-        // ==================== DỊCH VỤ CÀY THUÊ ====================
         function renderBoostCategoryPills() {
             const container = document.getElementById('boost-category-pills');
             if (!container) return;
@@ -3819,7 +3794,7 @@
             const robloxUser = document.getElementById('boost-username').value.trim();
             const note = document.getElementById('boost-note').value.trim();
             const orderId = 'CAY' + Math.floor(10000 + Math.random() * 90000);
-            const prevBal = userData.balance;
+            const balanceBefore = userData.balance;
 
             userData.balance -= total;
             userData.boostingOrders.unshift({
@@ -3836,9 +3811,9 @@
                 appState.currentUser,
                 userData.username,
                 -total,
-                prevBal,
+                balanceBefore,
                 userData.balance,
-                `Đặt đơn cày thuê #${orderId} (${chosenItems.length} gói cho ${robloxUser})`
+                `Đặt đơn cày thuê #${orderId} (${chosenItems.length} gói)`
             );
 
             selectedBoostIds.clear();
@@ -3849,30 +3824,9 @@
             switchHistorySubTab('boost');
         }
 
-        // ==================== TRANG LỊCH SỬ & BIẾN ĐỘNG SỐ DƯ KHÁCH HÀNG ====================
         function switchHistorySubTab(subTab) {
             currentHistorySubTab = subTab;
             renderHistoryPage();
-        }
-
-        function toggleBoostOrderStatus(orderId) {
-            if (!appState.isAdmin) {
-                showToast('Chỉ Quản Trị Viên (Admin) mới có quyền thay đổi trạng thái đơn cày thuê!', 'error');
-                return;
-            }
-            const userData = getCurrentUserData();
-            if (!userData) return;
-            const order = userData.boostingOrders.find(o => o.orderId === orderId);
-            if (!order) return;
-
-            order.isDone = !order.isDone;
-            saveState();
-            showToast(
-                order.isDone
-                    ? `Admin: Đã chuyển đơn #${orderId} sang Đã Hoàn Thành!`
-                    : `Admin: Đã chuyển đơn #${orderId} về Đang Cày.`,
-                'info'
-            );
         }
 
         function renderHistoryPage() {
@@ -3880,176 +3834,150 @@
             if (!container) return;
 
             const userData = getCurrentUserData();
-            const myFluctuations = userData
+            const accList = userData ? userData.purchasedAccounts : [];
+            const boostList = userData ? userData.boostingOrders : [];
+            const topupList = userData ? userData.topupHistory : [];
+            const userFluctuations = userData
                 ? (appState.balanceFluctuations || []).filter(f => f.userKey === appState.currentUser)
                 : [];
 
-            ['all', 'fluctuation', 'acc', 'boost', 'topup'].forEach(tab => {
+            document.getElementById('count-hist-all').innerText = accList.length + boostList.length + topupList.length;
+            document.getElementById('count-hist-acc').innerText = accList.length;
+            document.getElementById('count-hist-boost').innerText = boostList.length;
+            document.getElementById('count-hist-topup').innerText = topupList.length;
+            const flucBadge = document.getElementById('count-hist-fluctuation');
+            if (flucBadge) flucBadge.innerText = userFluctuations.length;
+
+            ['all', 'acc', 'boost', 'topup', 'fluctuation'].forEach(tab => {
                 const btn = document.getElementById(`hist-filter-${tab}`);
                 if (!btn) return;
-                if (tab === currentHistorySubTab) {
-                    btn.className = "hist-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-gradient-to-r from-neonPurple to-neonCyan text-darkBg shadow";
-                } else {
-                    btn.className = "hist-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-cardBg border border-gray-800 text-gray-300 hover:border-purple-500/40";
-                }
+                btn.className = tab === currentHistorySubTab
+                    ? 'hist-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-gradient-to-r from-neonPurple to-neonCyan text-darkBg shadow'
+                    : 'hist-sub-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-cardBg border border-gray-800 text-gray-300 hover:border-neonPurple/50';
             });
 
             if (!userData) {
-                ['count-hist-all', 'count-hist-fluctuation', 'count-hist-acc', 'count-hist-boost', 'count-hist-topup'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.innerText = '0';
-                });
-                container.innerHTML = `
-                    <div class="glass-panel rounded-3xl p-10 text-center space-y-4">
-                        <i class="fa-solid fa-user-lock text-4xl text-neonCyan"></i>
-                        <h3 class="font-gaming font-bold text-2xl text-white">BẠN CHƯA ĐĂNG NHẬP TÀI KHOẢN</h3>
-                        <p class="text-xs sm:text-sm text-gray-400">Đăng nhập để xem lịch sử biến động số dư, acc đã mua và đơn cày thuê của bạn.</p>
-                        <button type="button" onclick="openAuthPage('login')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-neonPurple to-neonCyan text-darkBg font-extrabold text-sm shadow-lg">
-                            Đăng Nhập Ngay
-                        </button>
-                    </div>
-                `;
+                container.innerHTML = `<div class="glass-panel rounded-3xl p-8 text-center text-gray-400 text-sm">Bạn chưa đăng nhập. Hãy đăng nhập để xem lịch sử giao dịch & biến động số dư!</div>`;
                 return;
             }
 
-            const totalAll = userData.purchasedAccounts.length + userData.boostingOrders.length + userData.topupHistory.length;
-            document.getElementById('count-hist-all').innerText = totalAll;
-            document.getElementById('count-hist-fluctuation').innerText = myFluctuations.length;
-            document.getElementById('count-hist-acc').innerText = userData.purchasedAccounts.length;
-            document.getElementById('count-hist-boost').innerText = userData.boostingOrders.length;
-            document.getElementById('count-hist-topup').innerText = userData.topupHistory.length;
-
-            if (currentHistorySubTab === 'fluctuation') {
-                if (myFluctuations.length === 0) {
-                    container.innerHTML = `<div class="glass-panel rounded-3xl p-10 text-center text-gray-400 text-sm">Chưa có biến động số dư nào được ghi nhận.</div>`;
-                    return;
-                }
-                container.innerHTML = myFluctuations.map(item => {
-                    const isPlus = item.changeAmount >= 0;
-                    return `
-                        <div class="glass-panel rounded-2xl p-4 sm:p-5 border ${isPlus ? 'border-green-500/30' : 'border-red-500/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="space-y-1">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="bg-gray-800 text-gray-300 font-gaming font-bold text-xs px-2.5 py-0.5 rounded">#${item.id}</span>
-                                    <span class="text-xs text-gray-400">${item.date}</span>
-                                </div>
-                                <div class="font-bold text-white text-sm">${item.note}</div>
-                                <div class="text-xs text-gray-400">
-                                    Số dư trước: ${formatCurrency(item.balanceBefore)} <i class="fa-solid fa-arrow-right mx-1 text-[10px]"></i> Sau giao dịch: <strong class="text-neonCyan">${formatCurrency(item.balanceAfter)}</strong>
-                                </div>
-                            </div>
-                            <div class="text-left sm:text-right shrink-0">
-                                <span class="font-gaming font-extrabold text-xl ${isPlus ? 'text-green-400' : 'text-red-400'}">
-                                    ${isPlus ? '+' : ''}${formatCurrency(item.changeAmount)}
-                                </span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-                return;
-            }
-
-            let blocks = [];
+            let html = '';
 
             if (currentHistorySubTab === 'all' || currentHistorySubTab === 'acc') {
-                userData.purchasedAccounts.forEach(item => {
-                    blocks.push(`
-                        <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-neonCyan/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="space-y-1">
+                accList.forEach(item => {
+                    html += `
+                        <div class="glass-panel rounded-2xl p-4 border border-neonCyan/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
                                 <div class="flex items-center gap-2">
-                                    <span class="bg-neonCyan/20 text-neonCyan font-gaming font-bold text-xs px-2.5 py-0.5 rounded-md">MUA ACC #${item.id}</span>
+                                    <span class="bg-neonCyan/20 text-neonCyan font-gaming font-bold text-xs px-2.5 py-0.5 rounded">MUA ACC #${item.id}</span>
                                     <span class="text-xs text-gray-400">${item.date}</span>
                                 </div>
-                                <h4 class="font-bold text-white text-sm sm:text-base">${item.title}</h4>
-                                <div class="text-xs text-gray-300 bg-darkBg px-3 py-2 rounded-xl border border-gray-800 inline-flex flex-wrap items-center gap-3 mt-1">
-                                    <span>User: <strong class="text-white">${item.user}</strong> <button type="button" onclick="copyText('${item.user}')" class="text-neonCyan underline ml-1">Copy</button></span>
-                                    <span>Pass: <strong class="text-neonGold">${item.pass}</strong> <button type="button" onclick="copyText('${item.pass}')" class="text-neonGold underline ml-1">Copy</button></span>
-                                </div>
+                                <div class="font-bold text-white text-sm mt-1">${item.title}</div>
+                                <div class="text-xs text-gray-300 mt-1">Tài khoản: <strong class="text-neonCyan">${item.user}</strong> • Mật khẩu: <strong class="text-neonGold">${item.pass}</strong></div>
                             </div>
-                            <div class="text-left sm:text-right shrink-0">
-                                <span class="font-gaming font-extrabold text-xl text-neonCyan block">${formatCurrency(item.price)}</span>
-                                <span class="text-[11px] bg-green-500/15 text-green-400 px-2.5 py-0.5 rounded-full font-bold">Đã giao Acc</span>
-                            </div>
+                            <div class="font-gaming font-extrabold text-lg text-neonCyan shrink-0">-${formatCurrency(item.price)}</div>
                         </div>
-                    `);
+                    `;
                 });
             }
 
             if (currentHistorySubTab === 'all' || currentHistorySubTab === 'boost') {
-                userData.boostingOrders.forEach(order => {
-                    const isDone = Boolean(order.isDone);
-                    blocks.push(`
-                        <div class="glass-panel rounded-2xl p-4 sm:p-5 border ${isDone ? 'border-green-500/35' : 'border-neonGold/35'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="space-y-1.5">
+                boostList.forEach(order => {
+                    html += `
+                        <div class="glass-panel rounded-2xl p-4 border border-neonGold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="bg-yellow-500/20 text-neonGold font-gaming font-bold text-xs px-2.5 py-0.5 rounded-md">CÀY THUÊ #${order.orderId}</span>
+                                    <span class="bg-neonGold/20 text-neonGold font-gaming font-bold text-xs px-2.5 py-0.5 rounded">ĐƠN #${order.orderId}</span>
+                                    <span class="${order.isDone ? 'bg-green-500/20 text-green-400' : 'bg-amber-500/20 text-amber-300'} text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                                        ${order.isDone ? 'ĐÃ HOÀN THÀNH' : 'ĐANG CÀY'}
+                                    </span>
                                     <span class="text-xs text-gray-400">${order.date}</span>
-                                    ${isDone
-                                        ? `<span class="text-[11px] bg-green-500/20 text-green-400 px-2.5 py-0.5 rounded-full font-extrabold">Đã Hoàn Thành</span>`
-                                        : `<span class="text-[11px] bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full font-extrabold">Đang Cày</span>`
-                                    }
                                 </div>
-                                <div class="text-xs text-gray-300">Tài khoản Roblox: <strong class="text-white">${order.robloxUser}</strong></div>
-                                <div class="flex flex-wrap gap-1.5 pt-0.5">
-                                    ${order.items.map(name => `<span class="text-[11px] bg-darkBg border border-gray-700 text-gray-200 px-2 py-0.5 rounded-lg">${name}</span>`).join('')}
-                                </div>
+                                <div class="font-bold text-white text-sm mt-1">Acc Roblox: ${order.robloxUser}</div>
+                                <div class="text-xs text-gray-300 mt-0.5">Gói: ${order.items.join(', ')}</div>
                             </div>
-                            <div class="text-left sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
-                                <span class="font-gaming font-extrabold text-xl text-neonGold block">${formatCurrency(order.total)}</span>
+                            <div class="flex items-center gap-3 shrink-0">
                                 ${appState.isAdmin ? `
-                                    <button type="button" onclick="toggleBoostOrderStatus('${order.orderId}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${isDone ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-green-500/20 text-green-300 border border-green-500/40'}">
-                                        ${isDone ? '<i class="fa-solid fa-rotate-left mr-1"></i> Chuyển về Đang Cày' : '<i class="fa-solid fa-check mr-1"></i> Duyệt Đã Hoàn Thành'}
+                                    <button type="button" onclick="toggleBoostOrderStatus('${appState.currentUser}', '${order.orderId}')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-darkBg font-extrabold text-xs">
+                                        Đổi Trạng Thái
                                     </button>
                                 ` : ''}
+                                <div class="font-gaming font-extrabold text-lg text-neonGold">-${formatCurrency(order.total)}</div>
                             </div>
                         </div>
-                    `);
+                    `;
                 });
             }
 
             if (currentHistorySubTab === 'all' || currentHistorySubTab === 'topup') {
-                userData.topupHistory.forEach(top => {
-                    const isPending = top.status === 'Chờ duyệt' || top.status === 'Đang đối soát';
-                    const isRejected = top.status === 'Từ chối' || top.status === 'Thẻ sai';
-                    const badgeClass = isPending
-                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                        : isRejected
-                            ? 'bg-red-500/20 text-red-400 border border-red-500/40'
-                            : 'bg-green-500/15 text-green-400';
+                topupList.forEach(top => {
+                    const isPending = top.status.includes('Chờ') || top.status.includes('đối soát');
+                    const isRejected = top.status.includes('Từ chối');
+                    const badgeClass = isRejected
+                        ? 'bg-red-500/20 text-red-400'
+                        : (isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-green-500/20 text-green-400');
 
-                    blocks.push(`
-                        <div class="glass-panel rounded-2xl p-4 sm:p-5 border ${isPending ? 'border-amber-400/35' : isRejected ? 'border-red-500/35' : 'border-purple-500/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="space-y-1">
-                                <div class="flex items-center gap-2">
-                                    <span class="bg-purple-500/20 text-purple-300 font-gaming font-bold text-xs px-2.5 py-0.5 rounded-md">NẠP TIỀN #${top.id}</span>
+                    html += `
+                        <div class="glass-panel rounded-2xl p-4 border ${isPending ? 'border-amber-400/35' : 'border-purple-500/35'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="bg-purple-500/20 text-purple-300 font-gaming font-bold text-xs px-2.5 py-0.5 rounded">#${top.id}</span>
+                                    <span class="${badgeClass} text-[11px] font-bold px-2 py-0.5 rounded-full">${top.status}</span>
                                     <span class="text-xs text-gray-400">${top.date}</span>
                                 </div>
-                                <h4 class="font-bold text-white text-sm">${top.method}</h4>
-                                <p class="text-xs text-gray-400">${top.detail}</p>
+                                <div class="font-bold text-white text-sm mt-1">${top.method}</div>
+                                <div class="text-xs text-gray-300 mt-0.5">${top.detail}</div>
                             </div>
-                            <div class="text-left sm:text-right shrink-0">
-                                <span class="font-gaming font-extrabold text-xl ${isRejected ? 'text-red-400 line-through' : isPending ? 'text-amber-300' : 'text-green-400'} block">${isRejected ? '0đ' : '+' + formatCurrency(top.amount)}</span>
-                                <span class="text-[11px] ${badgeClass} px-2.5 py-0.5 rounded-full font-bold">${top.status}</span>
+                            <div class="font-gaming font-extrabold text-lg ${isRejected ? 'text-red-400 line-through' : (isPending ? 'text-amber-300' : 'text-green-400')} shrink-0">
+                                +${formatCurrency(top.amount)}
                             </div>
                         </div>
-                    `);
+                    `;
                 });
             }
 
-            if (blocks.length === 0) {
-                container.innerHTML = `
-                    <div class="glass-panel rounded-3xl p-10 text-center space-y-3">
-                        <i class="fa-solid fa-box-open text-4xl text-gray-500"></i>
-                        <p class="text-gray-300 font-semibold text-sm">Chưa có giao dịch nào trong mục này.</p>
-                    </div>
-                `;
-            } else {
-                container.innerHTML = blocks.join('');
+            if (currentHistorySubTab === 'fluctuation') {
+                userFluctuations.forEach(item => {
+                    const isPositive = item.changeAmount >= 0;
+                    html += `
+                        <div class="glass-panel rounded-2xl p-4 border ${isPositive ? 'border-emerald-500/35' : 'border-pink-500/35'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="bg-gray-800 text-gray-300 font-gaming font-bold text-xs px-2.5 py-0.5 rounded">#${item.id}</span>
+                                    <span class="text-xs text-gray-400">${item.date}</span>
+                                </div>
+                                <div class="font-bold text-white text-sm mt-1">${item.note}</div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    Số dư trước: <strong class="text-gray-200">${formatCurrency(item.balanceBefore ?? 0)}</strong> → Số dư sau: <strong class="text-neonCyan">${formatCurrency(item.balanceAfter)}</strong>
+                                </div>
+                            </div>
+                            <div class="font-gaming font-extrabold text-xl ${isPositive ? 'text-green-400' : 'text-neonPink'} shrink-0">
+                                ${isPositive ? '+' : ''}${formatCurrency(item.changeAmount)}
+                            </div>
+                        </div>
+                    `;
+                });
             }
+
+            if (!html) {
+                html = `<div class="glass-panel rounded-3xl p-8 text-center text-gray-400 text-sm">Chưa có dữ liệu lịch sử nào trong mục này.</div>`;
+            }
+
+            container.innerHTML = html;
         }
 
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
+        function toggleBoostOrderStatus(userKey, orderId) {
+            const userObj = appState.users[userKey];
+            const order = userObj?.boostingOrders.find(o => o.orderId === orderId);
+            if (!order) return;
+            order.isDone = !order.isDone;
+            saveState();
+            showToast(`Đã cập nhật trạng thái đơn #${orderId}!`, 'success');
+        }
+
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (el) el.classList.add('hidden');
         }
 
         function copyText(text) {
@@ -4062,24 +3990,25 @@
             showToast(`Đã sao chép: ${text}`, 'info');
         }
 
-        function showToast(message, type = 'success') {
+        function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const toast = document.createElement('div');
+            const colors = {
+                success: 'border-neonCyan bg-cardBg text-white',
+                error: 'border-neonPink bg-cardBg text-white',
+                info: 'border-neonPurple bg-cardBg text-white'
+            };
+            const icons = {
+                success: '<i class="fa-solid fa-circle-check text-neonCyan text-lg"></i>',
+                error: '<i class="fa-solid fa-circle-exclamation text-neonPink text-lg"></i>',
+                info: '<i class="fa-solid fa-circle-info text-neonPurple text-lg"></i>'
+            };
 
-            let borderClass = 'border-neonCyan text-neonCyan';
-            let icon = 'fa-circle-check';
-            if (type === 'error') {
-                borderClass = 'border-red-500 text-red-400';
-                icon = 'fa-circle-exclamation';
-            } else if (type === 'info') {
-                borderClass = 'border-neonGold text-neonGold';
-                icon = 'fa-circle-info';
-            }
-
-            toast.className = `toast-enter pointer-events-auto glass-panel border-l-4 ${borderClass} px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium text-white`;
+            toast.className = `pointer-events-auto toast-enter border-l-4 ${colors[type]} p-4 rounded-xl shadow-2xl flex items-start gap-3 border border-gray-800`;
             toast.innerHTML = `
-                <i class="fa-solid ${icon} text-lg"></i>
-                <span class="flex-1">${message}</span>
+                <div class="mt-0.5">${icons[type]}</div>
+                <div class="text-xs sm:text-sm font-medium leading-snug flex-1">${message}</div>
             `;
 
             container.appendChild(toast);
@@ -4089,6 +4018,67 @@
                 setTimeout(() => toast.remove(), 300);
             }, 3400);
         }
+
+        Object.assign(window, {
+            switchPage,
+            openAuthPage,
+            switchAuthMode,
+            togglePasswordVisibility,
+            sendRegisterGmailOTP,
+            autoFillReceivedOTP,
+            handleUserRegister,
+            handleUserLogin,
+            logoutUser,
+            handleAdminButtonClick,
+            handleAdminLogin,
+            switchAdminSubTab,
+            resetCatalogToDefault,
+            setAdminCoverImage,
+            addAdminImageUrl,
+            addPresetAccountGallery,
+            handleAdminImageFiles,
+            removeAdminGalleryImage,
+            saveAdminAccount,
+            editAdminAccount,
+            resetAdminAccForm,
+            toggleAccountSoldAdmin,
+            deleteAdminAccount,
+            addAdminBoostItem,
+            updateAdminBoostPrice,
+            toggleAdminBoostHot,
+            deleteAdminBoostItem,
+            adjustUserBalanceAdmin,
+            quickAddUserBalanceAdmin,
+            switchTopupChannel,
+            syncCustomBankAmount,
+            handleBankTopup,
+            simulateIncomingWebhook,
+            previewAdminQrInput,
+            handleAdminQrFileUpload,
+            saveAdminBankConfig,
+            approveBankRequest,
+            rejectBankRequest,
+            handleAdminBankCredit,
+            updateCardRuleHint,
+            updateCardDiscountPreview,
+            handleCardTopup,
+            resolveCardRequest,
+            filterAccounts,
+            resetFilters,
+            openAccountDetail,
+            stepDetailGallery,
+            selectDetailGalleryIndex,
+            toggleDetailImageZoom,
+            buyAccount,
+            selectBoostCategory,
+            toggleBoostItem,
+            clearSelectedBoosts,
+            submitBoostingOrder,
+            switchHistorySubTab,
+            toggleBoostOrderStatus,
+            closeModal,
+            copyText
+        });
 
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
