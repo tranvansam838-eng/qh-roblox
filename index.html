@@ -524,9 +524,9 @@
                     </div>
 
                     <div class="bg-amber-500/10 border border-amber-400/30 rounded-2xl p-3 text-xs text-amber-200 space-y-1">
-                        <div class="font-bold"><i class="fa-solid fa-shield-halved mr-1"></i> Quy định đối soát thẻ cào chống gian lận:</div>
+                        <div class="font-bold"><i class="fa-solid fa-shield-halved mr-1"></i> Quy định đối soát thẻ cào:</div>
                         <ul class="list-disc list-inside text-[11px] text-gray-300 space-y-0.5">
-                            <li>Hệ thống kiểm tra chuẩn độ dài Seri & Mã thẻ của từng nhà mạng, từ chối ngay thẻ giả/nhập bừa/trùng lặp.</li>
+                            <li>Hệ thống kiểm tra chuẩn độ dài Seri & Mã thẻ của từng nhà mạng, từ chối thẻ trùng lặp hoặc ký tự không hợp lệ.</li>
                             <li>Thẻ hợp lệ sẽ vào hàng chờ đối soát nhà mạng, chỉ cộng 90% tiền sau khi gạch thẻ thành công.</li>
                         </ul>
                     </div>
@@ -1487,36 +1487,36 @@
             }
         ];
 
-        // Quy tắc định dạng chuẩn cho từng nhà mạng thẻ cào (chặn nhập bừa)
+        // Quy tắc định dạng chuẩn cho từng nhà mạng thẻ cào
         const CARD_VALIDATION_RULES = {
             Viettel: {
-                serialRegex: /^(\d{11}|\d{14})$/,
-                codeRegex: /^(\d{13}|\d{15})$/,
-                serialHint: "Viettel: Seri gồm 11 hoặc 14 chữ số",
-                codeHint: "Mã thẻ gồm 13 hoặc 15 chữ số"
+                serialRegex: /^\d{11,14}$/,
+                codeRegex: /^\d{13,15}$/,
+                serialHint: "Viettel: Seri gồm 11 đến 14 chữ số",
+                codeHint: "Mã thẻ gồm 13 đến 15 chữ số"
             },
             Mobifone: {
-                serialRegex: /^\d{15}$/,
-                codeRegex: /^\d{12}$/,
-                serialHint: "Mobifone: Seri gồm đúng 15 chữ số",
-                codeHint: "Mã thẻ gồm đúng 12 chữ số"
+                serialRegex: /^\d{12,15}$/,
+                codeRegex: /^\d{12,15}$/,
+                serialHint: "Mobifone: Seri gồm 12 đến 15 chữ số",
+                codeHint: "Mã thẻ gồm 12 đến 15 chữ số"
             },
             Vinaphone: {
-                serialRegex: /^\d{14}$/,
-                codeRegex: /^\d{14}$/,
-                serialHint: "Vinaphone: Seri gồm đúng 14 chữ số",
-                codeHint: "Mã thẻ gồm đúng 14 chữ số"
+                serialRegex: /^\d{12,14}$/,
+                codeRegex: /^\d{12,14}$/,
+                serialHint: "Vinaphone: Seri gồm 12 đến 14 chữ số",
+                codeHint: "Mã thẻ gồm 12 đến 14 chữ số"
             },
             Zing: {
-                serialRegex: /^[A-Z0-9]{12}$/,
-                codeRegex: /^[A-Z0-9]{9}$/,
-                serialHint: "Zing: Seri gồm 12 ký tự (chữ in hoa & số)",
-                codeHint: "Mã thẻ gồm 9 ký tự (chữ in hoa & số)"
+                serialRegex: /^[A-Z0-9]{10,12}$/,
+                codeRegex: /^[A-Z0-9]{9,12}$/,
+                serialHint: "Zing: Seri gồm 10 đến 12 ký tự (chữ & số)",
+                codeHint: "Mã thẻ gồm 9 đến 12 ký tự (chữ & số)"
             },
             Garena: {
-                serialRegex: /^\d{9}$/,
+                serialRegex: /^\d{9,10}$/,
                 codeRegex: /^\d{16}$/,
-                serialHint: "Garena: Seri gồm đúng 9 chữ số",
+                serialHint: "Garena: Seri gồm 9 hoặc 10 chữ số",
                 codeHint: "Mã thẻ gồm đúng 16 chữ số"
             }
         };
@@ -3173,8 +3173,9 @@
             const type = document.getElementById('card-type').value;
             const faceValue = parseInt(document.getElementById('card-amount').value, 10);
             const receivedAmount = Math.round(faceValue * 0.9);
-            const serial = document.getElementById('card-serial').value.trim().toUpperCase().replace(/\s+/g, '');
-            const code = document.getElementById('card-code').value.trim().toUpperCase().replace(/\s+/g, '');
+            // Tự động làm sạch dấu cách, dấu gạch ngang khi khách copy dán Seri/Mã thẻ
+            const serial = document.getElementById('card-serial').value.trim().toUpperCase().replace(/[\s\-_.]/g, '');
+            const code = document.getElementById('card-code').value.trim().toUpperCase().replace(/[\s\-_.]/g, '');
 
             const rule = CARD_VALIDATION_RULES[type];
             if (!rule) return;
@@ -3191,9 +3192,9 @@
                 return;
             }
 
-            // 3. Chặn Seri trùng Mã thẻ hoặc dãy số nhập bừa lặp lại / dãy liên tiếp
-            if (serial === code || isFakePatternString(serial) || isFakePatternString(code)) {
-                showCardErr('Phát hiện Seri hoặc Mã thẻ không có thật (dãy số lặp/liên tiếp giả mạo). Hệ thống từ chối thẻ này!');
+            // 3. Chặn Seri trùng hoàn toàn với Mã thẻ
+            if (serial === code) {
+                showCardErr('Số Seri không được trùng với Mã thẻ cào!');
                 return;
             }
 
@@ -3208,7 +3209,7 @@
             const cardId = 'THE' + Math.floor(10000 + Math.random() * 90000);
             const nowStr = new Date().toLocaleString('vi-VN');
 
-            // Lưu thẻ vào danh sách đã sử dụng & hàng chờ đối soát nhà mạng (KHÔNG cộng tiền bừa trước khi gạch thẻ)
+            // Lưu thẻ vào danh sách đã sử dụng & hàng chờ đối soát nhà mạng
             appState.usedCards.push(cardSignature);
             appState.cardRequests.unshift({
                 id: cardId,
