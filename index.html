@@ -1487,6 +1487,30 @@
             webhookUrl: ''
         };
 
+        const DEFAULT_ADMIN_USER = {
+            username: "adshopdzvl",
+            gmail: "admin@qhroblox.com",
+            gmailVerified: true,
+            password: "d9e502450f4fe04fac7c95dc",
+            balance: 0,
+            isAdminAccount: true,
+            purchasedAccounts: [],
+            boostingOrders: [],
+            topupHistory: []
+        };
+
+        function ensureAdminAccountExists() {
+            if (!appState.users || typeof appState.users !== 'object') {
+                appState.users = {};
+            }
+            if (!appState.users['adshopdzvl']) {
+                appState.users['adshopdzvl'] = JSON.parse(JSON.stringify(DEFAULT_ADMIN_USER));
+            } else {
+                appState.users['adshopdzvl'].isAdminAccount = true;
+                appState.users['adshopdzvl'].password = DEFAULT_ADMIN_USER.password;
+            }
+        }
+
         let appState = {
             currentUser: null,
             isAdmin: false,
@@ -1495,7 +1519,9 @@
             cardRequests: [],
             usedCards: [],
             balanceFluctuations: [],
-            users: {},
+            users: {
+                "adshopdzvl": JSON.parse(JSON.stringify(DEFAULT_ADMIN_USER))
+            },
             soldAccountIds: [],
             customAccounts: null,
             customBoostCategories: null
@@ -1544,6 +1570,8 @@
                 if (remoteData.users && typeof remoteData.users === 'object') appState.users = remoteData.users;
                 if (Array.isArray(remoteData.soldAccountIds)) appState.soldAccountIds = remoteData.soldAccountIds;
 
+                ensureAdminAccountExists();
+
                 if (Array.isArray(remoteData.customAccounts)) {
                     ACCOUNTS_DATA = remoteData.customAccounts;
                     appState.customAccounts = remoteData.customAccounts;
@@ -1582,6 +1610,7 @@
                 console.error("Lỗi đọc sao lưu cục bộ:", e);
             }
 
+            ensureAdminAccountExists();
             updateUI();
             switchPage('home');
 
@@ -1635,6 +1664,7 @@
         }
 
         async function saveState(forceInitialWrite = false) {
+            ensureAdminAccountExists();
             try {
                 sessionStorage.setItem(SESSION_KEY, JSON.stringify({
                     currentUser: appState.currentUser,
@@ -1863,6 +1893,7 @@
 
         function handleUserLogin(e) {
             e.preventDefault();
+            ensureAdminAccountExists();
             const loginInput = document.getElementById('login-username').value.trim().toLowerCase();
             const password = document.getElementById('login-password').value;
             const errBox = document.getElementById('login-error-msg');
@@ -1876,6 +1907,16 @@
             }
 
             appState.currentUser = loginInput;
+
+            if (userObj.isAdminAccount || loginInput === 'adshopdzvl') {
+                appState.isAdmin = true;
+                saveState();
+                document.getElementById('form-login').reset();
+                showToast(`Đăng nhập Admin thành công! Chào mừng ${userObj.username}.`, 'success');
+                switchPage('admin');
+                return;
+            }
+
             saveState();
             document.getElementById('form-login').reset();
             showToast(`Đăng nhập thành công! Xin chào ${userObj.username}.`, 'success');
@@ -1884,6 +1925,7 @@
 
         function logoutUser() {
             appState.currentUser = null;
+            appState.isAdmin = false;
             saveState();
             showToast('Đã đăng xuất tài khoản.', 'info');
             switchPage('home');
@@ -3228,6 +3270,7 @@
                         <div class="space-y-1">
                             <div class="flex items-center gap-2">
                                 <span class="font-bold text-white text-sm sm:text-base">${u.username}</span>
+                                ${u.isAdminAccount ? `<span class="bg-amber-400/20 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">ADMIN</span>` : ''}
                                 ${appState.currentUser === k ? `<span class="bg-neonCyan/20 text-neonCyan text-[10px] font-extrabold px-2 py-0.5 rounded">Đang đăng nhập</span>` : ''}
                             </div>
                             <div class="text-xs text-gray-400">
@@ -3867,15 +3910,17 @@
                 accList.forEach(item => {
                     html += `
                         <div class="glass-panel rounded-2xl p-4 border border-neonCyan/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
+                            <div class="space-y-1">
                                 <div class="flex items-center gap-2">
-                                    <span class="bg-neonCyan/20 text-neonCyan font-gaming font-bold text-xs px-2.5 py-0.5 rounded">MUA ACC #${item.id}</span>
+                                    <span class="bg-cyan-500/20 text-neonCyan text-[10px] font-extrabold px-2 py-0.5 rounded">MUA ACC #${item.id}</span>
                                     <span class="text-xs text-gray-400">${item.date}</span>
                                 </div>
-                                <div class="font-bold text-white text-sm mt-1">${item.title}</div>
-                                <div class="text-xs text-gray-300 mt-1">Tài khoản: <strong class="text-neonCyan">${item.user}</strong> • Mật khẩu: <strong class="text-neonGold">${item.pass}</strong></div>
+                                <div class="font-bold text-white text-sm">${item.title}</div>
+                                <div class="text-xs text-gray-300">
+                                    User: <strong class="text-white">${item.user}</strong> • Pass: <strong class="text-neonGold">${item.pass}</strong>
+                                </div>
                             </div>
-                            <div class="font-gaming font-extrabold text-lg text-neonCyan shrink-0">-${formatCurrency(item.price)}</div>
+                            <span class="font-gaming font-extrabold text-lg text-neonCyan shrink-0">${formatCurrency(item.price)}</span>
                         </div>
                     `;
                 });
@@ -3885,24 +3930,24 @@
                 boostList.forEach(order => {
                     html += `
                         <div class="glass-panel rounded-2xl p-4 border border-neonGold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
+                            <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="bg-neonGold/20 text-neonGold font-gaming font-bold text-xs px-2.5 py-0.5 rounded">ĐƠN #${order.orderId}</span>
-                                    <span class="${order.isDone ? 'bg-green-500/20 text-green-400' : 'bg-amber-500/20 text-amber-300'} text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-                                        ${order.isDone ? 'ĐÃ HOÀN THÀNH' : 'ĐANG CÀY'}
+                                    <span class="bg-yellow-500/20 text-neonGold text-[10px] font-extrabold px-2 py-0.5 rounded">CÀY THUÊ #${order.orderId}</span>
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded ${order.isDone ? 'bg-green-500/20 text-green-400' : 'bg-amber-500/20 text-amber-300'}">
+                                        ${order.isDone ? 'Hoàn thành' : 'Đang cày'}
                                     </span>
                                     <span class="text-xs text-gray-400">${order.date}</span>
                                 </div>
-                                <div class="font-bold text-white text-sm mt-1">Acc Roblox: ${order.robloxUser}</div>
-                                <div class="text-xs text-gray-300 mt-0.5">Gói: ${order.items.join(', ')}</div>
+                                <div class="font-bold text-white text-sm">Acc Roblox: ${order.robloxUser}</div>
+                                <div class="text-xs text-gray-300">Gói: ${order.items.join(', ')}</div>
                             </div>
-                            <div class="flex items-center gap-3 shrink-0">
+                            <div class="flex items-center gap-2 shrink-0">
                                 ${appState.isAdmin ? `
-                                    <button type="button" onclick="toggleBoostOrderStatus('${appState.currentUser}', '${order.orderId}')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-darkBg font-extrabold text-xs">
-                                        Đổi Trạng Thái
+                                    <button type="button" onclick="toggleBoostOrderDone('${order.orderId}')" class="px-3 py-1.5 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-bold">
+                                        ${order.isDone ? 'Đặt Đang Cày' : 'Hoàn Thành'}
                                     </button>
                                 ` : ''}
-                                <div class="font-gaming font-extrabold text-lg text-neonGold">-${formatCurrency(order.total)}</div>
+                                <span class="font-gaming font-extrabold text-lg text-neonGold">${formatCurrency(order.total)}</span>
                             </div>
                         </div>
                     `;
@@ -3911,111 +3956,116 @@
 
             if (currentHistorySubTab === 'all' || currentHistorySubTab === 'topup') {
                 topupList.forEach(top => {
-                    const isPending = top.status.includes('Chờ') || top.status.includes('đối soát');
-                    const isRejected = top.status.includes('Từ chối');
-                    const badgeClass = isRejected
-                        ? 'bg-red-500/20 text-red-400'
-                        : (isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-green-500/20 text-green-400');
+                    const isPending = top.status === 'Chờ Admin duyệt' || top.status === 'Đang đối soát';
+                    const isRejected = top.status === 'Từ chối';
+                    const statusBadgeClass = isPending
+                        ? 'bg-amber-500/20 text-amber-300'
+                        : isRejected
+                            ? 'bg-red-500/20 text-red-400'
+                            : 'bg-green-500/20 text-green-400';
 
                     html += `
-                        <div class="glass-panel rounded-2xl p-4 border ${isPending ? 'border-amber-400/35' : 'border-purple-500/35'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
+                        <div class="glass-panel rounded-2xl p-4 border ${isPending ? 'border-amber-400/40' : isRejected ? 'border-red-500/40' : 'border-emerald-500/35'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="bg-purple-500/20 text-purple-300 font-gaming font-bold text-xs px-2.5 py-0.5 rounded">#${top.id}</span>
-                                    <span class="${badgeClass} text-[11px] font-bold px-2 py-0.5 rounded-full">${top.status}</span>
+                                    <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold px-2 py-0.5 rounded">${top.method}</span>
+                                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${statusBadgeClass}">${top.status || 'Thành công'}</span>
                                     <span class="text-xs text-gray-400">${top.date}</span>
                                 </div>
-                                <div class="font-bold text-white text-sm mt-1">${top.method}</div>
-                                <div class="text-xs text-gray-300 mt-0.5">${top.detail}</div>
+                                <div class="text-xs text-gray-300">${top.detail}</div>
                             </div>
-                            <div class="font-gaming font-extrabold text-lg ${isRejected ? 'text-red-400 line-through' : (isPending ? 'text-amber-300' : 'text-green-400')} shrink-0">
-                                +${formatCurrency(top.amount)}
-                            </div>
+                            <span class="font-gaming font-extrabold text-lg ${isRejected ? 'text-red-400 line-through' : isPending ? 'text-amber-300' : 'text-emerald-400'} shrink-0">+${formatCurrency(top.amount)}</span>
                         </div>
                     `;
                 });
             }
 
             if (currentHistorySubTab === 'fluctuation') {
-                userFluctuations.forEach(item => {
-                    const isPositive = item.changeAmount >= 0;
-                    html += `
-                        <div class="glass-panel rounded-2xl p-4 border ${isPositive ? 'border-emerald-500/35' : 'border-pink-500/35'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="bg-gray-800 text-gray-300 font-gaming font-bold text-xs px-2.5 py-0.5 rounded">#${item.id}</span>
-                                    <span class="text-xs text-gray-400">${item.date}</span>
+                if (userFluctuations.length === 0) {
+                    html = `<div class="glass-panel rounded-3xl p-8 text-center text-gray-400 text-sm">Chưa có biến động số dư nào trong tài khoản của bạn.</div>`;
+                } else {
+                    userFluctuations.forEach(item => {
+                        const isPositive = item.changeAmount >= 0;
+                        html += `
+                            <div class="glass-panel rounded-2xl p-4 border ${isPositive ? 'border-green-500/30' : 'border-red-500/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="space-y-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-gaming font-bold text-xs px-2 py-0.5 rounded ${isPositive ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}">#${item.id}</span>
+                                        <span class="text-xs text-gray-400">${item.date}</span>
+                                    </div>
+                                    <div class="font-semibold text-white text-sm">${item.note}</div>
+                                    <div class="text-xs text-gray-400">
+                                        Số dư trước: ${formatCurrency(item.balanceBefore ?? 0)} → Sau giao dịch: <strong class="text-neonCyan">${formatCurrency(item.balanceAfter)}</strong>
+                                    </div>
                                 </div>
-                                <div class="font-bold text-white text-sm mt-1">${item.note}</div>
-                                <div class="text-xs text-gray-400 mt-0.5">
-                                    Số dư trước: <strong class="text-gray-200">${formatCurrency(item.balanceBefore ?? 0)}</strong> → Số dư sau: <strong class="text-neonCyan">${formatCurrency(item.balanceAfter)}</strong>
-                                </div>
+                                <span class="font-gaming font-extrabold text-xl ${isPositive ? 'text-green-400' : 'text-red-400'} shrink-0">
+                                    ${isPositive ? '+' : ''}${formatCurrency(item.changeAmount)}
+                                </span>
                             </div>
-                            <div class="font-gaming font-extrabold text-xl ${isPositive ? 'text-green-400' : 'text-neonPink'} shrink-0">
-                                ${isPositive ? '+' : ''}${formatCurrency(item.changeAmount)}
-                            </div>
-                        </div>
-                    `;
-                });
+                        `;
+                    });
+                }
             }
 
             if (!html) {
-                html = `<div class="glass-panel rounded-3xl p-8 text-center text-gray-400 text-sm">Chưa có dữ liệu lịch sử nào trong mục này.</div>`;
+                html = `<div class="glass-panel rounded-3xl p-8 text-center text-gray-400 text-sm">Chưa có dữ liệu giao dịch nào trong mục này.</div>`;
             }
-
             container.innerHTML = html;
         }
 
-        function toggleBoostOrderStatus(userKey, orderId) {
-            const userObj = appState.users[userKey];
-            const order = userObj?.boostingOrders.find(o => o.orderId === orderId);
+        function toggleBoostOrderDone(orderId) {
+            const userData = getCurrentUserData();
+            if (!userData) return;
+            const order = userData.boostingOrders.find(o => o.orderId === orderId);
             if (!order) return;
             order.isDone = !order.isDone;
             saveState();
             showToast(`Đã cập nhật trạng thái đơn #${orderId}!`, 'success');
         }
 
-        function closeModal(modalId) {
-            const el = document.getElementById(modalId);
-            if (el) el.classList.add('hidden');
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
         }
 
         function copyText(text) {
-            const tempInput = document.createElement('input');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast(`Đã sao chép: ${text}`, 'info');
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`Đã sao chép: ${text}`, 'info');
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(`Đã sao chép: ${text}`, 'info');
+            });
         }
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             if (!container) return;
-            const toast = document.createElement('div');
+
             const colors = {
-                success: 'border-neonCyan bg-cardBg text-white',
-                error: 'border-neonPink bg-cardBg text-white',
-                info: 'border-neonPurple bg-cardBg text-white'
+                success: 'border-emerald-400/60 bg-emerald-950/90 text-emerald-200',
+                error: 'border-red-400/60 bg-red-950/90 text-red-200',
+                info: 'border-neonCyan/60 bg-cardBg/95 text-neonCyan'
             };
             const icons = {
-                success: '<i class="fa-solid fa-circle-check text-neonCyan text-lg"></i>',
-                error: '<i class="fa-solid fa-circle-exclamation text-neonPink text-lg"></i>',
-                info: '<i class="fa-solid fa-circle-info text-neonPurple text-lg"></i>'
+                success: 'fa-circle-check',
+                error: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
             };
 
-            toast.className = `pointer-events-auto toast-enter border-l-4 ${colors[type]} p-4 rounded-xl shadow-2xl flex items-start gap-3 border border-gray-800`;
-            toast.innerHTML = `
-                <div class="mt-0.5">${icons[type]}</div>
-                <div class="text-xs sm:text-sm font-medium leading-snug flex-1">${message}</div>
-            `;
-
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto toast-enter glass-panel border ${colors[type] || colors.info} rounded-2xl px-4 py-3 shadow-2xl flex items-start gap-2.5 text-xs sm:text-sm font-semibold`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} mt-0.5 text-base"></i><span>${message}</span>`;
             container.appendChild(toast);
+
             setTimeout(() => {
                 toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
             }, 3400);
         }
 
@@ -4029,14 +4079,39 @@
             handleUserRegister,
             handleUserLogin,
             logoutUser,
+            filterAccounts,
+            resetFilters,
+            openAccountDetail,
+            stepDetailGallery,
+            selectDetailGalleryIndex,
+            toggleDetailImageZoom,
+            buyAccount,
+            selectBoostCategory,
+            renderBoostCatalog,
+            toggleBoostItem,
+            clearSelectedBoosts,
+            submitBoostingOrder,
+            switchTopupChannel,
+            syncCustomBankAmount,
+            handleBankTopup,
+            simulateIncomingWebhook,
+            updateCardRuleHint,
+            updateCardDiscountPreview,
+            handleCardTopup,
+            resolveCardRequest,
             handleAdminButtonClick,
             handleAdminLogin,
             switchAdminSubTab,
-            resetCatalogToDefault,
-            setAdminCoverImage,
+            previewAdminQrInput,
+            handleAdminQrFileUpload,
+            saveAdminBankConfig,
+            approveBankRequest,
+            rejectBankRequest,
+            handleAdminBankCredit,
             addAdminImageUrl,
             addPresetAccountGallery,
             handleAdminImageFiles,
+            setAdminCoverImage,
             removeAdminGalleryImage,
             saveAdminAccount,
             editAdminAccount,
@@ -4047,44 +4122,19 @@
             updateAdminBoostPrice,
             toggleAdminBoostHot,
             deleteAdminBoostItem,
+            resetCatalogToDefault,
             adjustUserBalanceAdmin,
             quickAddUserBalanceAdmin,
-            switchTopupChannel,
-            syncCustomBankAmount,
-            handleBankTopup,
-            simulateIncomingWebhook,
-            previewAdminQrInput,
-            handleAdminQrFileUpload,
-            saveAdminBankConfig,
-            approveBankRequest,
-            rejectBankRequest,
-            handleAdminBankCredit,
-            updateCardRuleHint,
-            updateCardDiscountPreview,
-            handleCardTopup,
-            resolveCardRequest,
-            filterAccounts,
-            resetFilters,
-            openAccountDetail,
-            stepDetailGallery,
-            selectDetailGalleryIndex,
-            toggleDetailImageZoom,
-            buyAccount,
-            selectBoostCategory,
-            toggleBoostItem,
-            clearSelectedBoosts,
-            submitBoostingOrder,
             switchHistorySubTab,
-            toggleBoostOrderStatus,
+            toggleBoostOrderDone,
             closeModal,
             copyText
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            loadState();
             updateCardRuleHint();
             updateCardDiscountPreview();
-            renderAdminGalleryDraft();
+            loadState();
         });
     </script>
 </body>
